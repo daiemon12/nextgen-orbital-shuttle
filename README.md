@@ -23,11 +23,20 @@ These are hypotheses to test, not decisions. Each one stays open until a calcula
 | 4. Size the first engine | to do |
 | 5. Model the first parts in CATIA 3DEXPERIENCE, starting with the combined-cycle nacelle | to do |
 
+## Videos
+
+The videos of the project are stored on Google Drive and linked here as they are made. Each folder also links the videos about its own subject.
+
+| Date | Subject | Folder | Video |
+|---|---|---|---|
+| | no video yet | | |
+
 ## Folders
 
 - `docs/propulsion/`: one summary per subject, in our own words, every figure with its source.
 - `sources/`: the catalogue of documents, one table per subject.
 - `requirements/`: what the engine and the vehicle must do.
+- `videos/`: the full list of videos, with their Google Drive links.
 
 ## Rules
 
