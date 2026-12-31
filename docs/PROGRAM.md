@@ -73,3 +73,14 @@ Each step ends with a review by someone who did not do the work, on figures and 
 ## 7. Tools
 
 Parts are modelled in CATIA 3DEXPERIENCE through our own tool, Part Design first. Assemblies, harnesses, pipes and simulations follow as the tool learns those applications. Part Design alone cannot carry harnesses, pipes, flow or stress: those levels wait for the matching applications.
+
+## 8. How the work is checked
+
+An academic test of December 2026 on real mechanical design tasks ([arXiv 2612.06015](https://arxiv.org/abs/2612.06015)) shows where automatic design breaks: single parts only, the best systems still miss about one task in four, results drop on drawings with 50 dimensions or more, and a design that passes the checks it can see often fails the ones it cannot. Our rules follow from that:
+
+1. **Small parts of the problem.** A part with many dimensions is built in stages, each one measured before the next.
+2. **Every dimension is read back on the model** and compared with the requirement. The usual error is a right value put on the wrong feature.
+3. **Hidden load cases.** The person or agent who designs a part does not see all the cases used to accept it.
+4. **Real margin.** A part that only just passes is sent back.
+5. **Assemblies are checked as assemblies**: clashes, clearances, movements, mass and centre of gravity, from several views.
+6. **Two independent designs** for critical parts, compared on the same figures. The better one is kept, whoever made it.
