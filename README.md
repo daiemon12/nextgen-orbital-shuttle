@@ -13,6 +13,8 @@ The project starts with propulsion, because it decides everything else: the shap
 
 These are hypotheses to test, not decisions. Each one stays open until a calculation, with its sources, settles it.
 
+The whole programme (product tree, reuse of existing parts, levels of detail, order of work) is in [docs/PROGRAM.md](docs/PROGRAM.md).
+
 ## Where we are
 
 | Step | State |
