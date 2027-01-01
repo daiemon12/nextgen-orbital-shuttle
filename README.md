@@ -98,6 +98,8 @@ Nothing here has been built or tested. We say measured, calculated or assumed fo
 | Official dimensions: 277 figures from manuals, reports and patents, each with its source | [docs/reuse/official-dimensions.md](docs/reuse/official-dimensions.md) |
 | Airframe and thermal protection | [docs/reuse/airframe-and-thermal.md](docs/reuse/airframe-and-thermal.md) |
 | Fluids, power, avionics, payload | [docs/reuse/onboard-systems.md](docs/reuse/onboard-systems.md) |
+| The range: launch set, orbiters, tug and robot, up to 35 786 km | [docs/vehicle/family.md](docs/vehicle/family.md) |
+| Cleaning and servicing orbits | [docs/vehicle/orbital-services.md](docs/vehicle/orbital-services.md) |
 | Additive manufacturing and open models | [docs/reuse/additive-and-open-models.md](docs/reuse/additive-and-open-models.md) |
 
 Every source is listed in [sources/](sources/), with what it gives and whether we opened it.
