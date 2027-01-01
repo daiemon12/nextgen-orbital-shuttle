@@ -24,7 +24,7 @@ Today a launch needs a launch site, a pad and a slot in its calendar. We want a 
 | Cost of one more flight | about US$15 million for a Falcon 9, as its maker said in 2020 | lower, with the cost of the vehicle spread over hundreds of flights |
 | Time between two flights | 9 days for the fastest Falcon 9 booster, 54 days for the fastest Space Shuttle orbiter | days for the whole vehicle |
 
-The figures to beat, with their sources, are in [docs/reuse/launch-vehicles.md](docs/reuse/launch-vehicles.md). "Lower" becomes a number in `requirements/mission.md` once the cost model is done.
+The figures to beat, with their sources, are in [docs/reuse/launch-vehicles.md](docs/reuse/launch-vehicles.md). "Lower" is a number in [requirements/mission.md](requirements/mission.md).
 
 ## Why now
 
@@ -95,6 +95,7 @@ Nothing here has been built or tested. We say measured, calculated or assumed fo
 | Reusable rocket engines | [docs/propulsion/rocket-engines.md](docs/propulsion/rocket-engines.md) |
 | Methods, data and materials | [docs/propulsion/methods-data-materials.md](docs/propulsion/methods-data-materials.md) |
 | Launch vehicles to beat | [docs/reuse/launch-vehicles.md](docs/reuse/launch-vehicles.md) |
+| Official dimensions: 277 figures from manuals, reports and patents, each with its source | [docs/reuse/official-dimensions.md](docs/reuse/official-dimensions.md) |
 | Airframe and thermal protection | [docs/reuse/airframe-and-thermal.md](docs/reuse/airframe-and-thermal.md) |
 | Fluids, power, avionics, payload | [docs/reuse/onboard-systems.md](docs/reuse/onboard-systems.md) |
 | Additive manufacturing and open models | [docs/reuse/additive-and-open-models.md](docs/reuse/additive-and-open-models.md) |
