@@ -1,6 +1,6 @@
 # Licences
 
-Copyright 2026-2027, the authors of NextGen Orbital Shuttle.
+Copyright 2026-2027 Adam M'HAMDI and the contributors of NextGen Orbital Shuttle.
 
 | What | Licence | In short |
 |---|---|---|

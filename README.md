@@ -2,7 +2,11 @@
 
 **An open-source, uncrewed and fully reusable shuttle that takes off from an airport runway, puts satellites into orbit in large numbers, and lands on a runway again.**
 
-Today a launch needs a launch site, a pad and a slot in its calendar. We want a vehicle that leaves from an airport, comes back to an airport, and flies again within days.
+Led by **Adam M'HAMDI**. Open to everyone, in every country.
+
+[The goal](#the-goal) · [Where we are](#where-we-are) · [Read the documentation](#read-the-documentation) · [Fund or partner with us](PARTNERS.md) · [Contribute](CONTRIBUTING.md)
+
+Today a launch needs a launch site, a pad and a slot in its calendar. We want a vehicle that leaves from an airport, comes back to an airport, and flies again within days. The point is to bring space, and the technology behind it, within everyone's reach.
 
 ## The goal
 
@@ -77,6 +81,10 @@ The videos are stored on Google Drive and linked here as they are made.
 | Date | Subject | Folder | Video |
 |---|---|---|---|
 | | no video yet | | |
+
+## Help the project
+
+This project needs funds, equipment and people to go from documents to real parts. Even a small contribution helps. Individuals, universities, companies, investors and space agencies are welcome, wherever they are: see [PARTNERS.md](PARTNERS.md).
 
 ## Take part
 

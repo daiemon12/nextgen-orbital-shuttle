@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "NextGen Orbital Shuttle"
+abstract: "An open-source, uncrewed and fully reusable shuttle that takes off from and lands on an airport runway."
+type: dataset
+authors:
+  - family-names: "M'HAMDI"
+    given-names: "Adam"
+repository-code: "https://github.com/daiemon12/nextgen-orbital-shuttle"
+license:
+  - CERN-OHL-S-2.0
+  - CC-BY-SA-4.0

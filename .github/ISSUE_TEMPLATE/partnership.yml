@@ -1,0 +1,37 @@
+name: Funding or partnership
+description: Offer a donation, a sponsorship, equipment, computing time, tests or expertise
+title: "[Partnership] "
+labels: ["partnership"]
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Write only what everyone may read, and ask for a private contact if you need one.
+  - type: input
+    id: who
+    attributes:
+      label: Who you are
+      description: Your name or organisation, and your country
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of support
+      multiple: true
+      options:
+        - Donation or sponsorship
+        - Computing time or software
+        - Manufacturing
+        - Tests or measurements
+        - Expertise or review
+        - Research partnership
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What you can offer, and what you would like in return
+    validations:
+      required: true

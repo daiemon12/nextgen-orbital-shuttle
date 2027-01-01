@@ -1,0 +1,25 @@
+name: Wrong or missing figure
+description: A figure that disagrees with its source, or a better public source
+title: "[Figure] "
+labels: ["figure"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File and line, or a link
+    validations:
+      required: true
+  - type: input
+    id: written
+    attributes:
+      label: What is written
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: What the source says
+      description: Public source, page, conditions and original unit
+    validations:
+      required: true
