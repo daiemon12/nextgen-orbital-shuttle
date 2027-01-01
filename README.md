@@ -19,11 +19,27 @@ The whole programme (product tree, reuse of existing parts, levels of detail, or
 
 | Step | State |
 |---|---|
-| 1. Gather free documentation on propulsion | in progress |
+| 1. Gather free documentation, propulsion first | first pass done: 9 summaries, 531 public documents (430 opened, often in part, 101 seen as abstracts) |
 | 2. Write the propulsion requirements (thrust, speed range, mass, temperatures) | to do |
-| 3. Compare the architectures by calculation | to do |
+| 3. Compare the architectures by calculation | in progress: an independent calculation, checked against vehicles that flew |
 | 4. Size the first engine | to do |
-| 5. Model the first parts in CATIA 3DEXPERIENCE, starting with the combined-cycle nacelle | to do |
+| 5. Model the first parts in CATIA 3DEXPERIENCE | to do; the first part follows from step 3 |
+
+## What the documents say so far
+
+| Subject | Summary |
+|---|---|
+| Mission and architecture | [docs/propulsion/mission-and-architecture.md](docs/propulsion/mission-and-architecture.md) |
+| Turbojet plus ramjet | [docs/propulsion/combined-cycle-airbreathing.md](docs/propulsion/combined-cycle-airbreathing.md) |
+| Inlets and nozzles | [docs/propulsion/inlets-and-nozzles.md](docs/propulsion/inlets-and-nozzles.md) |
+| Reusable rocket engines | [docs/propulsion/rocket-engines.md](docs/propulsion/rocket-engines.md) |
+| Methods, data and materials | [docs/propulsion/methods-data-materials.md](docs/propulsion/methods-data-materials.md) |
+| Launch vehicles to beat | [docs/reuse/launch-vehicles.md](docs/reuse/launch-vehicles.md) |
+| Airframe and thermal protection | [docs/reuse/airframe-and-thermal.md](docs/reuse/airframe-and-thermal.md) |
+| Fluids, power, avionics, payload | [docs/reuse/onboard-systems.md](docs/reuse/onboard-systems.md) |
+| Additive manufacturing and open models | [docs/reuse/additive-and-open-models.md](docs/reuse/additive-and-open-models.md) |
+
+First reading, still to be confirmed by our own calculation: two rocket stages, vertical take-off and a winged orbiter that lands on a runway come out lighter than a runway take-off with turbojets and ramjets.
 
 ## Videos
 
@@ -36,6 +52,7 @@ The videos of the project are stored on Google Drive and linked here as they are
 ## Folders
 
 - `docs/propulsion/`: one summary per subject, in our own words, every figure with its source.
+- `docs/reuse/`: what already exists, part by part, with a verdict: use, adapt or create.
 - `sources/`: the catalogue of documents, one table per subject.
 - `requirements/`: what the engine and the vehicle must do.
 - `videos/`: the full list of videos, with their Google Drive links.
