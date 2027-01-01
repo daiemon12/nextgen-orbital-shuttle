@@ -77,7 +77,7 @@ It has been done in part before:
 | Step | State |
 |---|---|
 | 1. Gather free documentation | first pass done: 9 summaries, 531 public documents (430 opened, often in part, 101 seen as abstracts) |
-| 2. Fix the requirements and the cost targets | first version: [mission](requirements/mission.md), [economics](docs/economics.md) |
+| 2. Fix the requirements and the cost targets | first version: [mission](requirements/mission.md), [economics](docs/economics.md), [propulsion nacelle](requirements/nacelle.md) |
 | 3. Compare the architectures by calculation | first version: [comparison](docs/vehicle/architecture-comparison.md), [programs](calc/README.md), checked against Saturn V and Falcon 9 |
 | 4. Size the first engine | to do |
 | 5. Model the first parts in 3D | to do, the first part follows from step 3 |

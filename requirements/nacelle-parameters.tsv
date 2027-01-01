@@ -1,0 +1,81 @@
+name	symbol	value	unit	min	max	status	source_or_formula	drives
+turbojets on the vehicle	N_mod	12	-	10	16	S	take-off thrust / weight 0.74 at 575 t; 10 leave thrust / drag below 1.3	number of modules, pylon pattern
+turbojet thrust at sea level, afterburner	F_tj	349	kN	300	590	E	NTRS 19920012293, paper engine [BT4]	turbojet choice, pylon load
+turbojet corrected air flow	Wc_tj	283.5	kg/s	250	450	E	NTRS 19920012293, 625 lb/s [BT4]	low speed throat and capture
+hand-over 1 starts	M_h1a	2.5	Mach	2.0	3.0	S	2.5 to 3.5 in CC02; duct has carried part of the thrust since Mach 1.1	control law
+hand-over 1 ends, turbojet shut	M_h1b	3.0	Mach	2.8	4.0	S	limit of the turbojet curve [BT4]; Mach 3 in Beta II [BT1]	splitter travel, flap travel, diverter
+subsonic to supersonic burning	M_h2	5.5	Mach	5.0	6.5	S	useful impulse of the two modes crosses near 5.5 in nacelle.py	pressure of the hot duct
+separation of the first version	M_sep	5.5	Mach	4.0	6.0	S	highest Mach with a ramjet only and thrust / drag of 1.3	end of the flight points
+shocks on the cowl lip	M_sol	6.0	Mach	5.5	7.0	S	half a Mach number above separation, so that the shock stays outside the lip	ramp and lip positions
+largest dynamic pressure	q_max	71.8	kPa	50	75	E	path of Beta II, NTRS 19930017829 [BT1]	air flow, wall pressure
+inside width of both ducts	W_d	2400	mm	2000	3000	S	turbojet diameter + 2 x 360 mm for accessories and frames	all sections
+capture height of the high speed duct	H_c	2800	mm	2400	3400	S	2 500 mm leaves 1.22 thrust / drag at Mach 5.5, below the 1.3 wanted	ramps, lip, cowl
+capture area	A_c	6.72	m2	5	10	C	W_d x H_c	thrust of the duct
+ramp 1 angle	th_1	6.5	deg	4	8	E	CR-2008-215214, same ramps for Mach 7	ramp 1
+ramp 2 angle, flow direction	th_2	12.5	deg	10	14	E	CR-2008-215214	ramp 2
+ramp 3 angle, flow direction	th_3	19.5	deg	16	21	E	CR-2008-215214	splitter outer face
+ramp 2 start, aft of ramp 1 tip	x_r2	5572	mm	4500	7000	C	shock of ramp 2 meets the lip at M_sol	ramp 1 to 2 hinge line
+ramp 2 start, depth	y_r2	634.9	mm	500	800	C	x_r2 x tan(th_1)	ramp 1 to 2 hinge line
+ramp 3 start, aft of ramp 1 tip	x_r3	8226	mm	7000	10500	C	shock of ramp 3 meets the lip at M_sol	splitter tip, closed
+ramp 3 start, depth	y_r3	1223	mm	1000	1600	C	y_r2 + (x_r3 - x_r2) x tan(th_2)	splitter tip, closed
+cowl lip station	x_lip	10900	mm	9000	13500	C	H_c / tan(shock angle of ramp 1 at M_sol)	cowl lip
+cowl lip radius	r_lip	2	mm	1	5	S	smaller is hotter, larger spills; heat flux printed by nacelle.py	cowl lip insert
+sweep of the side walls	a_sw	45	deg	30	60	S	45 deg cuts the shock heating peak from 10 to 2.5 times, TM-100484	side wall leading edges
+cowl angle behind the lip	th_c	8.5	deg	6	11	E	CR-2008-215214, 11 deg of turning from ramp 3	cowl flap
+shoulder and splitter hinge, station	x_sh	12382	mm	10500	15500	C	cowl shock falls on the corner at M_sol	splitter hinge, isolator entry
+shoulder and splitter hinge, depth	y_sh	2695	mm	2300	3300	C	on ramp 3 at x_sh	splitter hinge, isolator entry
+cowl flap travel, inward	d_cf	11.27	deg	6	14	C	throat swallows a normal shock at M_h1b; 7 to 11 deg in CR-2008-215214	cowl flap hinge, actuator
+throat height of the high speed duct	h_th	241.8	mm	180	330	C	mass flow at M_sol with 10 % extra pressure loss	isolator
+splitter nose length	L_sp	4409	mm	3800	5600	C	from ramp 3 start to the shoulder	splitter nose
+splitter nose travel	d_sp	6.314	deg	5	11	C	nose meets the stream tube of the turbojet at M_h1b; 11 deg in CR-2008-215214	splitter hinge, actuator
+turbojet throat height, Mach 3	h_tl	232.5	mm	180	320	C	air of the turbojet + 10 % bleed at throat Mach 1.3	low speed duct
+turbojet throat height, take-off	h_tl0	526.3	mm	420	700	C	largest need on the climb, near Mach 1.1	low speed duct, ramp 2 travel
+turbojet throat station	x_tl	10318	mm	8800	13000	C	where the splitter opens h_tl	low speed duct
+ramp 2 travel	d_r2	3.464	deg	2	6	C	2 asin((h_tl0 - h_tl) / 2 L), L from ramp 2 start to the throat	ramp 2 hinge, actuator
+half angle of the diffuser	a_diff	4	deg	3	5	E	about 4 deg in CR-2008-215214	diffuser loft
+engine face diameter	D_face	1463	mm	1350	1600	C	283.5 kg/s at face Mach 0.55, hub to tip ratio 0.35	diffuser loft
+engine face station	x_face	14752	mm	12500	17500	C	x_tl + growth of equivalent radius / tan(a_diff)	turbojet position
+turbojet diameter	D_tj	1676	mm	1500	2100	E	66 in, one digit read on a damaged scan [BT4]	turbojet envelope, frames
+turbojet length, without afterburner	L_tj	3124	mm	3000	4500	E	123 in [BT4]	turbojet envelope
+afterburner length	L_ab	2500	mm	2000	3500	S	about 1.5 diameters	turbojet envelope
+round to rectangular transition	L_tr	1200	mm	900	2000	S	about 0.7 diameter	turbojet nozzle loft
+turbojet axis, depth	y_ax	1631	mm	1100	2100	C	roof of the hot duct - t_mid - D_tj / 2	turbojet position
+gap between turbojet and hot duct	t_mid	300	mm	200	450	S	frames, insulation, hydrogen pipes	frames, heat shield
+floor of the isolator, depth	y_fl	3011	mm	2600	3700	C	shoulder + throat height + bend of 4 throat heights	isolator, cowl
+isolator length	L_iso	668.7	mm	450	1000	C	shock train law of DTIC ADA581901, half of a normal shock	isolator
+burner entry station	x_cb	14018	mm	12000	17500	C	x_sh + bend + L_iso	burner
+burner exit height	h_ce	700	mm	550	850	S	0.25 of H_c; smaller chokes at Mach 3	burner, nozzle
+burner wall angle	a_cb	4	deg	2	5	S	one wall diverges; no mechanical throat	burner
+burner length	L_cb	6553	mm	5000	8500	C	(h_ce - h_th) / tan(a_cb)	burner
+burner exit station	x_ce	20571	mm	17500	26000	C	x_cb + L_cb	burner, nozzle
+burner exit floor, depth	y_ce	3469	mm	3000	4300	C	y_fl + h_ce - h_th	burner, lower cowl
+inner webs of the hot duct	n_web	1	-	0	2	S	halves the span of the flat walls: depth of frames / 4	burner, frames
+web thickness, cooled	t_web	60	mm	40	90	S	two cooled skins and a manifold	burner web
+injectors per row	n_inj	16	-	8	32	S	pitch of 141 mm, one fifth of h_ce; spacing law to be tested	injector pattern
+nozzle flap length	L_fl	4000	mm	3000	5000	S	shorter needs more than 30 deg to shut	nozzle flap
+nozzle flap hinge station	x_hf	21576	mm	18500	27000	C	aft of turbojet + L_ab + L_tr and of x_ce	nozzle flap
+turbojet nozzle throat, largest	h_8	466.3	mm	380	620	C	choked flow of the turbojet over the climb	nozzle flap
+nozzle flap angle, shut	a_fl	27.16	deg	20	35	C	asin((hinge depth - roof depth) / L_fl)	nozzle flap hinge
+nozzle flap travel	d_fl	7.29	deg	5	12	C	shut to h_8	nozzle flap actuator
+nozzle throat station	x_8	25135	mm	22000	31000	C	x_hf + L_fl x cos(a_fl)	expansion ramp start
+rise of the vehicle aft body	h_up	1000	mm	500	1800	S	room left by the fuselage, to agree with the airframe	expansion ramp
+expansion ramp angle, start	a_r0	24	deg	15	30	S	steeper is shorter and separates at low pressure	expansion ramp spline
+expansion ramp angle, end	a_r9	6	deg	3	12	S	leaves 0.5 % of thrust in the angle	expansion ramp spline
+expansion ramp length	L_rp	6693	mm	5500	9500	C	rise / tan(mean angle)	expansion ramp
+exit height	h_9	4469	mm	3800	5600	C	y_ce + h_up	expansion ramp
+overall length	L_all	31828	mm	27000	40000	C	x_8 + L_rp	envelope
+side wall thickness	t_sd	100	mm	60	160	S	cooled skin, frame flange, outer skin	side walls
+overall width	W_n	2600	mm	2300	3300	C	W_d + 2 t_sd	envelope, pitch of modules
+overall depth below the vehicle	H_n	3639	mm	3200	4600	C	y_ce + h_frd	envelope, ground clearance
+frame pitch, hot duct	p_fr	300	mm	200	450	S	mass of skin against mass of frames, to optimise	frame pattern
+number of frames, hot duct	n_fr	29	-	20	42	C	(x_ce - x_sh) / p_fr, rounded up, + 1	frame pattern
+frame cap width	b_cap	80	mm	50	120	S	flange of an I section	frame profile
+frame cap thickness	t_cap	10	mm	6	16	S	flange of an I section	frame profile
+frame depth drawn	h_frd	170	mm	120	250	S	above h_fr	frame profile
+largest thrust of one module	F_max	554.3	kN	400	900	C	turbojet + duct over the climb	pylon
+front attachment station	x_pf	5600	mm	4500	9000	S	near ramp 2 hinge frame; takes thrust	front pylon lugs
+rear attachment station	x_pr	17876	mm	16000	22500	C	rear frame of the turbojet; sliding link	rear pylon lug
+pylon pin diameter	d_pin	60	mm	50	120	S	above twice the largest thrust in double shear	lugs and bores
+sliding of the rear attachment	g_py	87.97	mm	60	160	C	nickel structure at 800 K, free growth	rear link slot
+boundary layer diverter height	h_dv	217.2	mm	120	300	C	turbulent layer on x_fb at M_h1b	diverter, pylon height
+length of vehicle skin ahead	x_fb	20000	mm	10000	35000	S	to agree with the airframe	diverter
