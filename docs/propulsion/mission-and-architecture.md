@@ -11,6 +11,10 @@ Status words: `measured` (flight, test or accounting record), `calculated (study
 4. **The winged, uncrewed orbiter landing on a runway is well supported.** In DLR's 2025 comparison it carries 14 to 49 % more than the same upper stage landing on its engines [euc25]. Only the runway take-off lacks support.
 5. If the runway take-off is kept, the form to keep is a turbojet plus ramjet booster separating at Mach 4 to 5.5 and a hydrogen and oxygen rocket orbiter. A rocket in the same vehicle, taken to orbit, is not.
 
+<img src="../images/flight-profile.svg" width="830" alt="Diagram of the flight: take-off from a runway on an air-breathing carrier, separation at Mach 4 to 5.5, rocket climb to orbit, satellites released, re-entry and landing on a runway while the carrier flies back">
+
+*The runway option of point 5. Concept, not a chosen design: point 2 explains why a vertical take-off stays in the comparison. Our own diagram, [CC BY-SA 4.0](../../LICENSES/CC-BY-SA-4.0.txt).*
+
 ## 2. What flew, what stayed on paper
 
 | Vehicle | Type | Status | Lesson |
@@ -96,6 +100,18 @@ Orbiter gross mass for 10 t, Isp 452 s, `calculated (here)` with the model of se
 - **Gap with the companion document.** `combined-cycle-airbreathing.md` recommends Mach 4 from engine maturity. Vehicle mass favours 5 to 6.5: at Mach 4 the orbiter is 21 to 28 % heavier than at 5.5. Plan the first engine for Mach 4 and keep 5.5 as the growth target.
 - **Return.** After Mach 6 the booster is about 500 km down range [bussler17]. At Mach 3 a winged booster glides back with no engine [shut2].
 
+<img src="../images/launch-options.svg" width="830" alt="Bar chart of the speed at separation: subsonic carrier 0.24 km/s, turbojet 0.8 to 1.2 km/s, turbojet plus ramjet 1.2 to 1.65 km/s, winged rocket stage 1.4 km/s, out of 7.8 km/s in orbit">
+
+*Concepts to compare, not a chosen design. Our own diagram, [CC BY-SA 4.0](../../LICENSES/CC-BY-SA-4.0.txt).*
+
+Where the speeds come from. Ids starting with CC refer to `sources/combined-cycle-airbreathing.tsv`.
+
+- **Subsonic carrier:** Mach 0.8 at about 12 km, `announced by the maker` in a [NASA interview on Pegasus](https://www.nasa.gov/podcasts/welcome-to-rocket-ranch/episode-16-an-iconic-launch/). 0.24 km/s is Mach 0.8 times 295 m/s, `calculated (here)`.
+- **Turbojet:** Mach 2.7 from [CC43], about 0.8 km/s `calculated (here)`; Mach 4, 1219 m/s from [caldwell05].
+- **Turbojet plus ramjet:** first two rows of the table above.
+- **Winged rocket stage:** 1.4 km/s from [CC13], and 2.3 to 3.3 km/s with a vertical take-off from [CC14], both `calculated (study)`.
+- **Orbit:** 7791 m/s at 200 km [tartabini15].
+
 ## 6. Demand: payload, orbits, flights per year
 
 | Item | Value | Status and source |
@@ -141,6 +157,10 @@ For the engines: inspect in place, no removal between flights, count life in cyc
 - **Turbines above Mach 3.** Final Beta II stacks turbines above and ramjet below, closes the turbines at Mach 3, and uses no booster rocket [beta2siz, beta2evo].
 - **Separation at Mach 4 to 7.** Studies pull up first (1.5 g in [knip72]). Never flown.
 - **Hydrogen volume.** Tanks are about 2.4 times larger than for methane [euc25]. Still, hydrogen instead of kerosene in the orbiter cuts take-off mass by 14 to 22 % with no more dry mass [caldwell05].
+
+<img src="../images/enterprise-747-separation.jpg" width="640" alt="The orbiter Enterprise rising from the back of its Boeing 747 carrier aircraft in flight">
+
+*A winged orbiter leaving the back of a carrier aircraft: Enterprise, 12 October 1977, at subsonic speed and without engine thrust. No orbiter has done it at Mach 4. Photo: [NASA](https://images.nasa.gov/details/S77-28931), [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).*
 
 ## 10. What is still missing
 

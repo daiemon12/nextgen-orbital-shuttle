@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 678" width="960" height="678" role="img" aria-labelledby="t d">
+<title id="t">Four ways to leave a runway, and the speed at separation</title>
+<desc id="d">Concepts to compare, not a chosen design. Subsonic carrier 0.24 km/s, turbojet carrier 0.8 to 1.2 km/s, turbojet plus ramjet carrier 1.2 to 1.65 km/s, winged rocket stage 1.4 km/s, against an orbital speed of 7.8 km/s.</desc>
+<style>
+.bg{fill:#ffffff;stroke:#c5ced8}.ink{fill:#17222d}.mut{fill:#46535f}.card{fill:#f3f6f9;stroke:#c5ced8}.trk{fill:#e3e8ee}
+.a{fill:#1d5fbf}.a2{fill:#8db4ea}.o{fill:#b4470b}.sl{stroke:#1d5fbf}.so{stroke:#b4470b}.sg{stroke:#55636f}.num{fill:#17222d}.numt{fill:#ffffff}
+.sky{fill:#eef4fb}.gnd{fill:#d9dfe5}.rwy{fill:#46535f}.sat{fill:#b4470b}.head{fill:#1d5fbf}.headt{fill:#ffffff}
+@media (prefers-color-scheme:dark){.bg{fill:#0d1117;stroke:#3d4652}.ink{fill:#e9eef4}.mut{fill:#b3bdc8}.card{fill:#171d26;stroke:#3d4652}.trk{fill:#2a323d}
+.a{fill:#5b9bf0}.a2{fill:#2f5a94}.o{fill:#f0904a}.sl{stroke:#5b9bf0}.so{stroke:#f0904a}.sg{stroke:#93a0ad}.num{fill:#e9eef4}.numt{fill:#0d1117}
+.sky{fill:#121a26}.gnd{fill:#2a323d}.rwy{fill:#93a0ad}.sat{fill:#f0904a}.head{fill:#2f6ecb}}
+text{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px}
+.t{font-size:24px;font-weight:600}.b{font-weight:600}.l{font-size:18px;font-weight:600}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="959" height="677" rx="10"/>
+<text x="30" y="44" class="ink t" text-anchor="start">Four ways to leave a runway, and the speed at separation</text>
+<text x="30" y="72" class="mut" text-anchor="start">Concepts to compare, not a chosen design.</text>
+<text x="30" y="112" class="ink l" text-anchor="start">Subsonic carrier aircraft</text>
+<rect class="trk" x="30" y="124" width="900" height="34" rx="3"/>
+<rect class="a" x="30" y="124" width="27.3" height="34" rx="3"/>
+<text x="71.3" y="147" class="ink b" text-anchor="start">Mach 0.8 near 12 km: 0.24 km/s</text>
+<text x="30" y="182" class="mut" text-anchor="start">Flown: Pegasus, dropped from an airliner (announced by the maker).</text>
+<text x="30" y="224" class="ink l" text-anchor="start">Turbojet carrier</text>
+<rect class="trk" x="30" y="236" width="900" height="34" rx="3"/>
+<rect class="a2" x="30" y="236" width="140.8" height="34" rx="3"/>
+<rect class="a" x="30" y="236" width="92.4" height="34" rx="3"/>
+<text x="184.8" y="259" class="ink b" text-anchor="start">Mach 2.7 to 4: 0.8 to 1.2 km/s</text>
+<text x="30" y="294" class="mut" text-anchor="start">Studies only (calculated). The J58 has flown at Mach 3.2 (measured).</text>
+<text x="30" y="336" class="ink l" text-anchor="start">Turbojet plus ramjet carrier</text>
+<rect class="trk" x="30" y="348" width="900" height="34" rx="3"/>
+<rect class="a2" x="30" y="348" width="190.6" height="34" rx="3"/>
+<rect class="a" x="30" y="348" width="137.6" height="34" rx="3"/>
+<text x="234.6" y="371" class="ink b" text-anchor="start">Mach 4 to 5.5: 1.2 to 1.65 km/s</text>
+<text x="30" y="406" class="mut" text-anchor="start">Studies only (calculated). Hand-over shown in a wind tunnel, without engines.</text>
+<text x="30" y="448" class="ink l" text-anchor="start">Winged rocket stage</text>
+<rect class="trk" x="30" y="460" width="900" height="34" rx="3"/>
+<rect class="a" x="30" y="460" width="161.7" height="34" rx="3"/>
+<text x="205.7" y="483" class="ink b" text-anchor="start">1.4 km/s at 80 km</text>
+<text x="30" y="518" class="mut" text-anchor="start">One study, 41.6 t stage, horizontal take-off (calculated). Above most of the air.</text>
+<path class="sg" d="M30 542H930M30 536V548M930 536V548" fill="none"/>
+<text x="30" y="568" class="mut" text-anchor="start">0</text>
+<text x="930" y="568" class="mut" text-anchor="end">7.8 km/s: speed in a 200 km orbit</text>
+<text x="30" y="602" class="ink" text-anchor="start">Blue: speed given by the first stage (second shade: top of the range). Grey: what the orbiter must still gain,</text>
+<text x="30" y="624" class="ink" text-anchor="start">before drag and gravity losses.</text>
+<text x="30" y="654" class="ink" text-anchor="start">For comparison, winged rocket stages with a vertical take-off separate at 2.3 to 3.3 km/s (calculated).</text>
+</svg>

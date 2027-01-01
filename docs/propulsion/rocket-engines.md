@@ -66,6 +66,10 @@ No official pressure, mass and Isp were found for BE-4 or Raptor. DLR quotes a c
 
 The RL10 confirms it from the other side. One build ran 223 firings and 4.0 h (M, RE12), although qualified for only 20 firings. Its limits are the rubbing pump seals and chamber fatigue, worst during **start** (RE12). Vinci passed 140 tests and 14 h in qualification (M, RE55). A shuttle that flies often is limited by its number of starts more than by burn time.
 
+<img src="../images/shuttle-main-engine-install.jpg" width="360" alt="A main engine on a yellow lift truck being put into the tail of the orbiter Endeavour">
+
+*A main engine going back into Endeavour, January 2007: work repeated between flights. Photo: [NASA/George Shelton](https://images.nasa.gov/details/KSC-07PD-0133), [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).*
+
 ## 5. Propellants for frequent reuse
 
 | | Hydrogen | Methane | Kerosene (RP-1) |
@@ -137,6 +141,10 @@ Unreliable near the injector (RE05). Check at the SSME throat: 137 MW/m² (H, **
 The failure matters as much as the records: the print had been interrupted, pores gathered at the restart line, and hot pressing did not close them. A chamber from the same plate survived 51 tests (RE48).
 
 Drawing rules (RE46): no overhang beyond 45° from vertical, openings to remove powder, channels drawn oversize. DLR adds that rough printed channels pick up more heat and lose more pressure, so its printed chamber is shorter than the machined one (RE22). Do not reuse the same channels for both processes.
+
+<img src="../images/printed-chamber-hot-fire.jpg" width="600" alt="Rocket chamber firing on a test stand with a bright flame">
+
+*Firing test of a chamber with a printed copper liner and a nickel alloy jacket, NASA Marshall, 2018. Photo: [NASA/MSFC/David Olive](https://www.nasa.gov/centers/marshall/news/nasa-advances-additive-manufacturing-for-rocket-propulsion.html), [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).*
 
 ## 8. Restart and orbital manoeuvring
 

@@ -76,6 +76,10 @@ Three corrections matter more than the table:
 2. **Fatigue depends on pores.** At 600 °C and 10⁷ cycles, wrought 718 held 550 MPa. HIPed prints that started at 3.5 % porosity held 530 MPa; prints that started more porous fell to 165 MPa (m, A21). HIP does not rescue a bad build. For thin copper walls in low-cycle fatigue, surface finish changed the life very little (m, A22, abstract only).
 3. **No infinite life.** NASA does not grant printed metal an endurance limit (A01). In creep, printed 718 and 282 come close to wrought but break with less stretch (m, A17).
 
+<img src="../images/printed-thrust-chamber.png" width="240" alt="Metal thrust chamber with copper-coloured flanges at both ends and a narrow throat near the bottom">
+
+*Printed thrust chamber made of two metals, before its firing tests, NASA Marshall, 2021. Photo: [NASA](https://www.nasa.gov/centers-and-facilities/marshall/nasa-additively-manufactured-rocket-engine-hardware-passes-cold-spray-hot-fire-tests/), [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).*
+
 ## 4. What NASA requires of a printed flight part (A01)
 
 - Class A if failure is catastrophic, C if negligible, B in between. Classes A and B: no printed threads, no printed fasteners.

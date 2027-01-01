@@ -93,6 +93,10 @@ Thrust 73.2 kN, chamber pressure 3.28 MPa (nominal), mixture ratio 5.26, specifi
 
 **Trap.** A table of V15 calls 2.47 in the throat *diameter*. The report also gives the throat area, 19.19 in² (123.8 cm²), so the diameter is 125.6 mm and 2.47 in is the radius. Read as a diameter, it would give a c* near 600 m/s, which is impossible. With the right area, c* comes out at 2 390-2 430 m/s (*calculated here*), still 3-4 % above the ideal value of CEA at a nearby mixture ratio. Nominal pressure or throat flow coefficient may explain it: settle this before using the case.
 
+<img src="../images/rl10-test-chamber.jpg" width="360" alt="RL10 rocket engine standing in a vacuum test chamber, with its ribbed metal nozzle and many pipes">
+
+*An RL10 in a vacuum test chamber, August 2016. This is a later flight engine for the Centaur stage, not the RL10A-3-3A of the figures above. Photo: [NASA/Dimitri Gerondidakis](https://images.nasa.gov/details/KSC-20160812-PH_DNG01_0078), [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).*
+
 ### Ascent: Saturn V, July 1969 (V01), measured
 
 Mach 1 at 66.3 s; maximum dynamic pressure 35.2 kPa at 83.0 s and 13.6 km; first separation at 162.3 s, 66.7 km and 2 774 m/s; stage cutoffs at 161.63, 548.22 and 699.33 s; orbit entry at 709.33 s, 191.1 km and 7 793.1 m/s (space-fixed).

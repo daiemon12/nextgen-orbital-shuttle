@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" role="img" aria-labelledby="t d">
+<title id="t">Product tree</title>
+<desc id="d">Concept. Ten systems: 100 airframe, 200 thermal protection and control, 300 air-breathing propulsion, 400 rocket propulsion, 500 propellants and fluids, 600 orbital manoeuvring and attitude control, 700 electrical power, 800 avionics and instruments, 900 payload, 1000 ground and production.</desc>
+<style>
+.bg{fill:#ffffff;stroke:#c5ced8}.ink{fill:#17222d}.mut{fill:#46535f}.card{fill:#f3f6f9;stroke:#c5ced8}.trk{fill:#e3e8ee}
+.a{fill:#1d5fbf}.a2{fill:#8db4ea}.o{fill:#b4470b}.sl{stroke:#1d5fbf}.so{stroke:#b4470b}.sg{stroke:#55636f}.num{fill:#17222d}.numt{fill:#ffffff}
+.sky{fill:#eef4fb}.gnd{fill:#d9dfe5}.rwy{fill:#46535f}.sat{fill:#b4470b}.head{fill:#1d5fbf}.headt{fill:#ffffff}
+@media (prefers-color-scheme:dark){.bg{fill:#0d1117;stroke:#3d4652}.ink{fill:#e9eef4}.mut{fill:#b3bdc8}.card{fill:#171d26;stroke:#3d4652}.trk{fill:#2a323d}
+.a{fill:#5b9bf0}.a2{fill:#2f5a94}.o{fill:#f0904a}.sl{stroke:#5b9bf0}.so{stroke:#f0904a}.sg{stroke:#93a0ad}.num{fill:#e9eef4}.numt{fill:#0d1117}
+.sky{fill:#121a26}.gnd{fill:#2a323d}.rwy{fill:#93a0ad}.sat{fill:#f0904a}.head{fill:#2f6ecb}}
+text{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px}
+.t{font-size:24px;font-weight:600}.b{font-weight:600}.l{font-size:18px;font-weight:600}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="959" height="699" rx="10"/>
+<text x="30" y="44" class="ink t" text-anchor="start">Product tree</text>
+<text x="30" y="72" class="mut" text-anchor="start">Concept: how the work is divided, not a chosen design.</text>
+<rect class="head" x="330" y="94" width="300" height="44" rx="6"/>
+<text x="480" y="122" class="headt l" text-anchor="middle">Complete launch system</text>
+<path class="sg" d="M480 138V628.0" fill="none" stroke-width="2"/>
+<path class="sg" d="M460 204.0H480" fill="none" stroke-width="2"/>
+<rect class="card" x="30" y="158" width="430" height="92" rx="6"/>
+<text x="44" y="187" class="a l" text-anchor="start">100</text>
+<text x="100" y="187" class="ink l" text-anchor="start">Airframe</text>
+<text x="100" y="212" class="mut" text-anchor="start">Structure, wings, tail, control surfaces,</text>
+<text x="100" y="234" class="mut" text-anchor="start">payload bay and doors, landing gear</text>
+<path class="sg" d="M460 310.0H480" fill="none" stroke-width="2"/>
+<rect class="card" x="30" y="264" width="430" height="92" rx="6"/>
+<text x="44" y="293" class="a l" text-anchor="start">200</text>
+<text x="100" y="293" class="ink l" text-anchor="start">Thermal protection and control</text>
+<text x="100" y="318" class="mut" text-anchor="start">Leading edges, tiles or panels, insulation,</text>
+<text x="100" y="340" class="mut" text-anchor="start">seals, radiators, heat exchangers</text>
+<path class="sg" d="M460 416.0H480" fill="none" stroke-width="2"/>
+<rect class="card" x="30" y="370" width="430" height="92" rx="6"/>
+<text x="44" y="399" class="a l" text-anchor="start">300</text>
+<text x="100" y="399" class="ink l" text-anchor="start">Air-breathing propulsion</text>
+<text x="100" y="424" class="mut" text-anchor="start">Variable inlet, turbojet, ramjet, variable</text>
+<text x="100" y="446" class="mut" text-anchor="start">nozzle, nacelle, actuation</text>
+<path class="sg" d="M460 522.0H480" fill="none" stroke-width="2"/>
+<rect class="card" x="30" y="476" width="430" height="92" rx="6"/>
+<text x="44" y="505" class="a l" text-anchor="start">400</text>
+<text x="100" y="505" class="ink l" text-anchor="start">Rocket propulsion</text>
+<text x="100" y="530" class="mut" text-anchor="start">Injector, chamber, cooling circuit, nozzle,</text>
+<text x="100" y="552" class="mut" text-anchor="start">turbopumps, valves, igniters, gimbal</text>
+<path class="sg" d="M460 628.0H480" fill="none" stroke-width="2"/>
+<rect class="card" x="30" y="582" width="430" height="92" rx="6"/>
+<text x="44" y="611" class="a l" text-anchor="start">500</text>
+<text x="100" y="611" class="ink l" text-anchor="start">Propellants and fluids</text>
+<text x="100" y="636" class="mut" text-anchor="start">Tanks, feed lines, pressurisation, fill and</text>
+<text x="100" y="658" class="mut" text-anchor="start">drain, vents, purge, gauging</text>
+<path class="sg" d="M480 204.0H500" fill="none" stroke-width="2"/>
+<rect class="card" x="500" y="158" width="430" height="92" rx="6"/>
+<text x="514" y="187" class="a l" text-anchor="start">600</text>
+<text x="570" y="187" class="ink l" text-anchor="start">Orbital manoeuvring, attitude control</text>
+<text x="570" y="212" class="mut" text-anchor="start">Small engines, tanks, valves, lines</text>
+<path class="sg" d="M480 310.0H500" fill="none" stroke-width="2"/>
+<rect class="card" x="500" y="264" width="430" height="92" rx="6"/>
+<text x="514" y="293" class="a l" text-anchor="start">700</text>
+<text x="570" y="293" class="ink l" text-anchor="start">Electrical power</text>
+<text x="570" y="318" class="mut" text-anchor="start">Generation, batteries, distribution,</text>
+<text x="570" y="340" class="mut" text-anchor="start">harnesses, bonding</text>
+<path class="sg" d="M480 416.0H500" fill="none" stroke-width="2"/>
+<rect class="card" x="500" y="370" width="430" height="92" rx="6"/>
+<text x="514" y="399" class="a l" text-anchor="start">800</text>
+<text x="570" y="399" class="ink l" text-anchor="start">Avionics and instruments</text>
+<text x="570" y="424" class="mut" text-anchor="start">Computers, navigation, sensors, radio, flight</text>
+<text x="570" y="446" class="mut" text-anchor="start">termination, engine control, software</text>
+<path class="sg" d="M480 522.0H500" fill="none" stroke-width="2"/>
+<rect class="card" x="500" y="476" width="430" height="92" rx="6"/>
+<text x="514" y="505" class="a l" text-anchor="start">900</text>
+<text x="570" y="505" class="ink l" text-anchor="start">Payload</text>
+<text x="570" y="530" class="mut" text-anchor="start">Satellite dispenser, separation systems,</text>
+<text x="570" y="552" class="mut" text-anchor="start">interfaces</text>
+<path class="sg" d="M480 628.0H500" fill="none" stroke-width="2"/>
+<rect class="card" x="500" y="582" width="430" height="92" rx="6"/>
+<text x="514" y="611" class="a l" text-anchor="start">1000</text>
+<text x="570" y="611" class="ink l" text-anchor="start">Ground and production</text>
+<text x="570" y="636" class="mut" text-anchor="start">Tooling, transport, test benches, propellant</text>
+<text x="570" y="658" class="mut" text-anchor="start">loading, inspection and turnaround</text>
+</svg>

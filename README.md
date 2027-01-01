@@ -2,6 +2,10 @@
 
 **An open-source, uncrewed and fully reusable shuttle that takes off from an airport runway, puts satellites into orbit in large numbers, and lands on a runway again.**
 
+![X-37B, an uncrewed orbiter, on a runway after coming back from orbit](docs/images/x37b-runway.jpg)
+
+*An uncrewed orbiter already comes back from orbit to a runway: the X-37B in November 2022. We also want to leave from one. Photo: Staff Sgt. Adam Shanks, U.S. Space Force, public domain.*
+
 Led by **Adam M'HAMDI**. Open to everyone, in every country.
 
 [The goal](#the-goal) · [Where we are](#where-we-are) · [Read the documentation](#read-the-documentation) · [Fund or partner with us](PARTNERS.md) · [Contribute](CONTRIBUTING.md)
@@ -9,6 +13,8 @@ Led by **Adam M'HAMDI**. Open to everyone, in every country.
 Today a launch needs a launch site, a pad and a slot in its calendar. We want a vehicle that leaves from an airport, comes back to an airport, and flies again within days. The point is to bring space, and the technology behind it, within everyone's reach.
 
 ## The goal
+
+![From a runway to orbit and back to a runway, in seven steps](docs/images/flight-profile.svg)
 
 | | Target to beat | Our aim |
 |---|---|---|
@@ -38,12 +44,23 @@ We would rather write this here than let you find it out.
 
 Four options are being compared with the same method. None is chosen.
 
+![Four ways to leave a runway, and the speed each one gives before separation](docs/images/launch-options.svg)
+
 | Option | How it works | Main question |
 |---|---|---|
 | Subsonic carrier aircraft | a large aircraft releases the orbiter at altitude | the orbiter must do almost all the work |
 | Turbojet booster | a fast aircraft carries the orbiter to Mach 2 to 3 | engine mass |
 | Turbojet plus ramjet booster | the same, up to Mach 4 to 5.5 | the thrust dip when one engine hands over to the other |
 | Winged rocket stage | rocket thrust from the runway, wings to climb and return | noise and propellant at an airport |
+
+It has been done in part before:
+
+| | |
+|---|---|
+| ![Enterprise leaving its 747 carrier](docs/images/enterprise-747-separation.jpg) | ![Roc carrier aircraft in flight](docs/images/stratolaunch-roc.jpg) |
+| The orbiter Enterprise leaves its 747 carrier in flight, 1977. Photo: NASA. | Roc, a carrier aircraft built to release vehicles, 2023. Photo: Eva Folsom, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), resized. |
+| ![Engine inlet model in a wind tunnel](docs/images/combined-cycle-inlet-model.jpg) | ![Firing test of a printed chamber](docs/images/printed-chamber-hot-fire.jpg) |
+| Inlet for a turbojet plus ramjet, in a wind tunnel, 2011. Photo: NASA/GRC/Quentin Schwinn, cropped. | A chamber with a printed copper liner on a firing test, 2018. Photo: NASA/MSFC/David Olive. |
 
 ## Where we are
 
@@ -94,4 +111,6 @@ Engineers, students and curious people are welcome. Checking one figure is alrea
 
 Open source. Designs, calculations and code are under the [CERN Open Hardware Licence v2, strongly reciprocal](LICENSES/CERN-OHL-S-2.0.txt): anyone may use, build and sell them, and whoever shares or sells an improved version must publish the improvement. Texts and our own images are under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). Details in [LICENSE.md](LICENSE.md).
 
-This project is independent. It is not linked to any of the companies or agencies it mentions.
+The photographs belong to their authors and keep their own terms: see the [image credits](docs/images/CREDITS.md).
+
+This project is independent. It is not linked to any of the companies or agencies it mentions or shows, and none of them supports it.

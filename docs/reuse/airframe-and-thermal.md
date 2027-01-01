@@ -50,6 +50,10 @@ For stainless steel, the only comparison found is from 1984: plain aluminium wit
 | Radiators | Shuttle door radiators, Vought | flown | 30 kW with eight panels; outlet held to ±1 °C [A] | 23 and 13 mm thick | AT29 | adapt |
 | Transpiration cooling | Porous C/C-SiC with nitrogen, DLR | flown on a sounding rocket | 87 K lower, 58 % efficiency [M] | small sample | AT51, AT52 | not first choice: needs coolant on board |
 
+<img src="../images/shuttle-nose-tiles.jpg" width="600" alt="Nose of the orbiter Atlantis seen from the front in orbit, with a grey nose cap and rows of black tiles">
+
+*Carbon nose cap and black tiles of Atlantis, seen from the space station, July 2011. Photo: [NASA](https://images.nasa.gov/details/iss028e015671), [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).*
+
 ### Mass per unit area
 
 Formulas from AT01 [C], converted: mass in kg/m2, insulation thickness *t* in cm.
@@ -77,6 +81,10 @@ Equal thickness is not equal protection: size each system for its own heat load 
 | Dream Chaser | not confirmed | not found | the maker's figures could not be opened | none |
 
 The X-37B has the closest mission and flies uncrewed, but its aerodynamic data are not public. HL-20 and X-34 have the best open data. Base drag dominates the subsonic drag of these blunt-ended bodies (AT07): filling or closing the base is a real gain to study.
+
+<img src="../images/x37b-runway.jpg" width="600" alt="The uncrewed X-37B spaceplane standing on a runway at night">
+
+*X-37B on the runway after its sixth mission, November 2022. Photo: [Staff Sgt. Adam Shanks, U.S. Space Force](https://commons.wikimedia.org/wiki/File:X-37B_concludes_sixth_mission_(221111-F-XX000-0002).jpg), public domain, resized.*
 
 ## 5. Re-entry heating, first estimate
 

@@ -27,6 +27,10 @@ Every key figure is marked **measured**, **calculated** or **assumed**. Recovery
 - A complete nacelle going from take-off to Mach 5 with one variable inlet and one variable nozzle. The Lewis Mach 5 over-under system was designed for it, but the sources cover only the ramjet inlet at one-third scale [coltrin1987, weir1989]. The Mach 5 over-under nozzle and the separate turbojet and ramjet nacelle were only calculated [lam1995, weidner1979].
 - Test phases three and four of the large inlet, with closed-loop control and a running turbine engine, were still future work in the reports read [saunders2012].
 
+<img src="../images/a12-inlet-spike.jpg" width="560" alt="Side view of the pointed movable spike at the front of an engine nacelle">
+
+*Movable inlet spike of a Lockheed A-12, a museum aircraft of the same family as the YF-12. Photo: [Jorge Láscar](https://commons.wikimedia.org/wiki/File:Movable_nose_cone_of_the_Pratt_%26_Whitney_J58_engine_-_Lockheed_A-12_(7181717374).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), resized.*
+
 ## 2. Figures: inlets
 
 | Inlet | Mach | Recovery | Bleed, % of capture | Kind and conditions | Source |
@@ -68,6 +72,10 @@ Expansion-ramp nozzles use the rear of the vehicle as one wall:
 - On a hypersonic airbreathing model at Mach 0.7 to 1.2 the ramp is always over-expanded and the pitching moment changes strongly [huebner2004, engblom2003]. The whole vehicle must trim it.
 - For an over-under turbojet and ramjet nozzle at Mach 1.2, axial thrust was only 0.72 to 0.84 of ideal, depending on the method (calculated), because the ramp sits below ambient pressure. Turning the ramjet cowl up by 8.4° gained about 0.04 and added a large down force [lam1995].
 - Sliding the throat along the ramp changes the expansion ratio; design NPR of 9, 42 and 102 were built, tested static up to NPR 13. [deere1999].
+
+<img src="../images/j58-afterburner.jpg" width="640" alt="Jet engine on a ground stand at night, with a long blue exhaust that shows a row of bright shock cells">
+
+*J58 in full afterburner on the ground, 1997. The regular bright cells come from an exhaust whose pressure does not match the air around it. Photo: [NASA/Tony Landis](https://images.nasa.gov/details/EC97-44007-01), [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). Cropped.*
 
 ## 4. First sizing
 

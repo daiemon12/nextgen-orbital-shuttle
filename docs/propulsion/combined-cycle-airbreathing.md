@@ -27,6 +27,10 @@ Sources are listed in `sources/combined-cycle-airbreathing.tsv` and cited here a
 
 No proof was found that RTA-1 ever ran complete.
 
+<img src="../images/sr71-front.jpg" width="560" alt="Head-on view of an SR-71B on the ground, with the pointed spikes of its two engine inlets">
+
+*SR-71B, with its two J58 engines behind movable inlet spikes. Photo: [NASA/Jim Bean](https://images.nasa.gov/details/EC91-0365-7), [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).*
+
 ## 3. Useful figures
 
 ### 3.1 Specific impulse
@@ -80,6 +84,10 @@ On the SR-71 the nacelle does the work, not the rotating part [CC17]:
 **Precooled turbojet.** No hand-over: in the Japanese engine the core runs all the way, as the cooler brings 900 K air down to about 430 K on average (M), at the price of 3.6 % pressure loss, very rich burning (afterburner equivalence ratio 2.2) and an uneven outlet between 390 and 470 K [CC20]. Thrust was not measured in that test.
 
 **Depth of the thrust hole.** For a 19 t Mach 4 vehicle, thrust at the bottom of the hand-over is 18 to 23 % of the value before it (the paper gives both). A faster one (15 s) only reaches 30 %. A turbine running to Mach 2.9 instead of 2.5 reaches about 80 % and shrinks the ramjet from 1.5 to 1.26 times the turbine size [CC07] (C). This is the strongest argument for a turbine good to Mach 3.
+
+<img src="../images/combined-cycle-inlet-model.jpg" width="560" alt="Large metal inlet model hanging under the ceiling of a supersonic wind tunnel">
+
+*Combined cycle engine inlet model in the 10 by 10 foot supersonic wind tunnel of NASA Glenn, 2011. Photo: [NASA/GRC/Quentin Schwinn](https://images.nasa.gov/details/GRC-2011-C-01661), [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). Margin cropped.*
 
 ## 5. First sizing
 
@@ -167,6 +175,10 @@ In exchange, the air-breathing stage offers a runway take-off, a powered return 
 - Vehicle drag, which decides both pinches and is absent from section 5.
 - The best separation speed. Air-breathing studies give Mach 6 to 6.5 [CC51] or about 6 for near-term technology in a review quoted by [CC03]; a small winged rocket launcher gives 6 for one reuse and 12 to 13 for ten [CC44]. None of these optima is 4: Mach 4 is where the engine stops being credible, not where the launcher is best.
 - Fuel. Hydrogen gives 2.6 times kerosene's specific impulse and cools the air, but needs large tanks.
+
+<img src="../images/stratolaunch-roc.jpg" width="640" alt="Roc, a twin-fuselage aircraft with six engines, in flight with a small vehicle under the centre of its wing">
+
+*Another way to leave a runway: Roc, a subsonic carrier aircraft, with a test vehicle under its centre wing, January 2023. Photo: [Eva Folsom](https://commons.wikimedia.org/wiki/File:230113-_Stratolaunch_Talon_Photo_Chase-091.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), resized.*
 
 ## 9. What is still missing
 

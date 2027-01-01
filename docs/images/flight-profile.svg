@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img" aria-labelledby="t d">
+<title id="t">From a runway to orbit and back to a runway</title>
+<desc id="d">Concept, not a chosen design. An air-breathing carrier takes off from a runway, a winged orbiter separates at Mach 4 to 5.5, climbs to orbit on its rocket, releases satellites, re-enters and lands on a runway. The carrier flies back.</desc>
+<style>
+.bg{fill:#ffffff;stroke:#c5ced8}.ink{fill:#17222d}.mut{fill:#46535f}.card{fill:#f3f6f9;stroke:#c5ced8}.trk{fill:#e3e8ee}
+.a{fill:#1d5fbf}.a2{fill:#8db4ea}.o{fill:#b4470b}.sl{stroke:#1d5fbf}.so{stroke:#b4470b}.sg{stroke:#55636f}.num{fill:#17222d}.numt{fill:#ffffff}
+.sky{fill:#eef4fb}.gnd{fill:#d9dfe5}.rwy{fill:#46535f}.sat{fill:#b4470b}.head{fill:#1d5fbf}.headt{fill:#ffffff}
+@media (prefers-color-scheme:dark){.bg{fill:#0d1117;stroke:#3d4652}.ink{fill:#e9eef4}.mut{fill:#b3bdc8}.card{fill:#171d26;stroke:#3d4652}.trk{fill:#2a323d}
+.a{fill:#5b9bf0}.a2{fill:#2f5a94}.o{fill:#f0904a}.sl{stroke:#5b9bf0}.so{stroke:#f0904a}.sg{stroke:#93a0ad}.num{fill:#e9eef4}.numt{fill:#0d1117}
+.sky{fill:#121a26}.gnd{fill:#2a323d}.rwy{fill:#93a0ad}.sat{fill:#f0904a}.head{fill:#2f6ecb}}
+text{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px}
+.t{font-size:24px;font-weight:600}.b{font-weight:600}.l{font-size:18px;font-weight:600}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="959" height="719" rx="10"/>
+<text x="30" y="44" class="ink t" text-anchor="start">From a runway to orbit and back to a runway</text>
+<text x="30" y="72" class="mut" text-anchor="start">Concept to test, not a chosen design. Not to scale.</text>
+<rect class="sky" x="30" y="92" width="900" height="348"/>
+<rect class="gnd" x="30" y="420" width="900" height="20"/>
+<rect class="rwy" x="60" y="420" width="190" height="7"/>
+<rect class="rwy" x="720" y="420" width="190" height="7"/>
+<path class="sg" d="M30 158H930" stroke-dasharray="3 6" fill="none"/>
+<text x="40" y="150" class="mut" text-anchor="start">orbit, about 300 km (assumed)</text>
+<path class="sg" d="M30 305H930" stroke-dasharray="3 6" fill="none"/>
+<text x="40" y="297" class="mut" text-anchor="start">separation, 24 to 28 km (assumed)</text>
+<path class="sl" d="M90 418C200 415 290 385 370 305" fill="none" stroke-width="4"/>
+<path class="sl" d="M370 305C425 300 420 400 225 418" fill="none" stroke-width="3" stroke-dasharray="9 7"/>
+<path class="so" d="M370 305C420 245 450 158 540 158H700" fill="none" stroke-width="4"/>
+<path class="so" d="M700 158C770 160 790 230 800 290C808 350 800 400 885 418" fill="none" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+<g class="sat"><rect x="551" y="126" width="8" height="8"/><rect x="541" y="128" width="8" height="4"/><rect x="561" y="128" width="8" height="4"/></g>
+<g class="sat"><rect x="593" y="126" width="8" height="8"/><rect x="583" y="128" width="8" height="4"/><rect x="603" y="128" width="8" height="4"/></g>
+<g class="sat"><rect x="635" y="126" width="8" height="8"/><rect x="625" y="128" width="8" height="4"/><rect x="645" y="128" width="8" height="4"/></g>
+<g class="sat"><rect x="677" y="126" width="8" height="8"/><rect x="667" y="128" width="8" height="4"/><rect x="687" y="128" width="8" height="4"/></g>
+<path class="a" transform="translate(196 392) rotate(-20) scale(.9)" d="M0 0L8 -20H17L23 -6L78 -5Q92 -2 100 4L86 9H60L54 16H30L26 9H4Z"/>
+<path class="o" transform="translate(217 372) rotate(-20) scale(.9)" d="M0 0L8 -14H15L20 -5L44 -4Q56 -1 62 3L54 6H4Z"/>
+<path class="o" transform="translate(425 232) rotate(-55)" d="M0 0L8 -14H15L20 -5L44 -4Q56 -1 62 3L54 6H4Z"/>
+<path class="o" transform="translate(770 408) rotate(6)" d="M0 0L8 -14H15L20 -5L44 -4Q56 -1 62 3L54 6H4Z"/>
+<circle class="num" cx="120" cy="388" r="14"/><text x="120" y="394" class="numt b" text-anchor="middle">1</text>
+<circle class="num" cx="370" cy="305" r="14"/><text x="370" y="311" class="numt b" text-anchor="middle">2</text>
+<circle class="num" cx="432" cy="372" r="14"/><text x="432" y="378" class="numt b" text-anchor="middle">3</text>
+<circle class="num" cx="510" cy="196" r="14"/><text x="510" y="202" class="numt b" text-anchor="middle">4</text>
+<circle class="num" cx="730" cy="128" r="14"/><text x="730" y="134" class="numt b" text-anchor="middle">5</text>
+<circle class="num" cx="820" cy="222" r="14"/><text x="820" y="228" class="numt b" text-anchor="middle">6</text>
+<circle class="num" cx="838" cy="372" r="14"/><text x="838" y="378" class="numt b" text-anchor="middle">7</text>
+<circle class="num" cx="44" cy="470" r="14"/><text x="44" y="476" class="numt b" text-anchor="middle">1</text>
+<text x="70" y="476" class="ink" text-anchor="start">Take-off from a runway on an air-breathing</text>
+<text x="70" y="498" class="ink" text-anchor="start">carrier: turbojet, then ramjet</text>
+<circle class="num" cx="44" cy="526" r="14"/><text x="44" y="532" class="numt b" text-anchor="middle">2</text>
+<text x="70" y="532" class="ink" text-anchor="start">Separation at Mach 4 to 5.5, the range that</text>
+<text x="70" y="554" class="ink" text-anchor="start">the studies support</text>
+<circle class="num" cx="44" cy="582" r="14"/><text x="44" y="588" class="numt b" text-anchor="middle">3</text>
+<text x="70" y="588" class="ink" text-anchor="start">The carrier flies back and lands</text>
+<circle class="num" cx="44" cy="620" r="14"/><text x="44" y="626" class="numt b" text-anchor="middle">4</text>
+<text x="70" y="626" class="ink" text-anchor="start">The winged orbiter climbs on its rocket</text>
+<text x="70" y="648" class="ink" text-anchor="start">engine, where the air is too thin for jets</text>
+<circle class="num" cx="509" cy="470" r="14"/><text x="509" y="476" class="numt b" text-anchor="middle">5</text>
+<text x="535" y="476" class="ink" text-anchor="start">Satellites released one after another</text>
+<circle class="num" cx="509" cy="508" r="14"/><text x="509" y="514" class="numt b" text-anchor="middle">6</text>
+<text x="535" y="514" class="ink" text-anchor="start">Braking burn, then re-entry behind</text>
+<text x="535" y="536" class="ink" text-anchor="start">the heat shield</text>
+<circle class="num" cx="509" cy="564" r="14"/><text x="509" y="570" class="numt b" text-anchor="middle">7</text>
+<text x="535" y="570" class="ink" text-anchor="start">Glide and landing on a runway, no crew</text>
+<text x="495" y="626" class="mut" text-anchor="start">Still open: one of several ways to leave the ground.</text>
+<text x="495" y="648" class="mut" text-anchor="start">A vertical take-off stays in the comparison.</text>
+<path class="sl" d="M30 690H75" stroke-width="4"/>
+<text x="84" y="696" class="mut" text-anchor="start">carrier</text>
+<path class="so" d="M170 690H215" stroke-width="4"/>
+<text x="224" y="696" class="mut" text-anchor="start">orbiter, rocket</text>
+<path class="so" d="M372 690H417" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+<text x="426" y="696" class="mut" text-anchor="start">orbiter, no thrust</text>
+<path class="sl" d="M590 690H635" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="644" y="696" class="mut" text-anchor="start">carrier, return</text>
+</svg>

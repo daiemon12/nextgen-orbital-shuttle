@@ -21,6 +21,10 @@ Structural fraction here is dry mass over dry mass plus propellant. DLR divides 
 The two Falcon 9 dry masses come from a magazine data sheet and from a DLR table that calls itself unofficial. The maker publishes none (LV21). We keep both.
 For Starship, DLR rebuilt the V1 masses from telemetry, then extrapolated. Its "V2" is close to what the maker now calls V3; the maker gave about 35 t for the V2 it flew (LV05). Secondary pages give 275 t for the booster and about 100 t for the ship (LV39). The mass really carried in December 2026 has not been published.
 
+<img src="../images/an225-buran.jpg" width="600" alt="The white and black Buran orbiter on the back of the six-engine An-225 aircraft at an air show">
+
+*Buran on the An-225, Le Bourget, June 1989. The aircraft transported the orbiter; it did not launch it. Photo: [MSgt Dave Casey, U.S. Department of Defense](https://commons.wikimedia.org/wiki/File:Buran_on_An-225_(Le_Bourget_1989)_1.JPEG), public domain, resized.*
+
 ## 2. What was only announced, and what was only studied
 
 | Vehicle | State | Key figures | What stopped or slowed it |
@@ -62,6 +66,10 @@ The Starship value is our flat-plate estimate (cotangent of the incidence). The 
 The blunt base is the main loss. The tailcone cut the minimum drag coefficient from 0.061 to 0.0275, or 55 % (LV11). The best lifting body of the same report, the X-24B, reached 4.5.
 
 Wings replace landing propellant. That propellant is about 25 t on Falcon 9 (6 % of stage 1, LV24), and 250 to 265 t on Super Heavy (7 to 8 %, LV04).
+
+<img src="../images/shuttle-landing.jpg" width="600" alt="Space Shuttle Discovery rolling on a runway with its drag chute open">
+
+*Discovery on runway 15 at Kennedy Space Center, 9 March 2011, with its drag chute open. Photo: [NASA/Tim Powers](https://images.nasa.gov/details/KSC-2011-2095), [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).*
 
 ## 5. Cost: who says what
 

@@ -10,6 +10,10 @@ Product tree codes 500 to 900. Ids refer to `sources/reuse-onboard-systems.tsv`.
 - Separation rings, batteries, small thrusters, inertial units, transmitters and flight termination units can be bought. Check export rules first: several Moog sheets and the Lightband manual state US control; Exolaunch advertises none.
 - To create: leak and fire detection that works in flight, and a satellite dispenser that comes back and is inspected.
 
+<img src="../images/product-tree.svg" width="830" alt="Product tree with ten systems: 100 airframe, 200 thermal protection and control, 300 air-breathing propulsion, 400 rocket propulsion, 500 propellants and fluids, 600 orbital manoeuvring and attitude control, 700 electrical power, 800 avionics and instruments, 900 payload, 1000 ground and production">
+
+*The ten systems of the programme. This page covers 500 to 900. Concept, not a chosen design. Our own diagram, [CC BY-SA 4.0](../../LICENSES/CC-BY-SA-4.0.txt).*
+
 ## 2. Propellants and fluids (500)
 
 | Function | Existing design, maker | State | Key figures | Id | Verdict |
@@ -121,6 +125,14 @@ Product tree codes 500 to 900. Ids refer to `sources/reuse-onboard-systems.tsv`.
 | Tower | OneWeb, RUAG | flown | 36 satellites, 1.7 m cylinder, 5.5 m high (A) | OB19 | adapt |
 
 **Adapt, and why.** An ESPA ring weighs 7.5 to 8.6 % of the satellites it carries (C). These structures never come back. Ours must carry entry and landing loads empty, and full if a mission is aborted, then pass inspection. Ariane 6 offers the same idea at 1051 mm high, with six ports of 350 kg (OB12). For one large satellite, its 937 to 1666 mm adapters stand 322 to 453 mm high and weigh 65 to 95 kg (A, OB18).
+
+<img src="../images/payload-ring-satellites.jpg" width="560" alt="Gold-coloured cylindrical payload ring with a round side port, and a satellite wrapped in foil fixed to another port">
+
+*Satellites being mounted on an ESPA ring, September 2025. The free port on the left shows the bolted interface. Photo: [NASA/Frank Michaux](https://images.nasa.gov/details/KSC-20250905-PH-FMX01_0039), [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).*
+
+<img src="../images/cubesat-release.jpg" width="560" alt="Three small cube-shaped satellites in space above the Earth, next to parts of the space station">
+
+*Three CubeSats just released from the space station, December 2024. Photo: [NASA/Butch Wilmore](https://images.nasa.gov/details/iss072e352045), [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).*
 
 ## 7. Checklist: nothing forgotten
 
