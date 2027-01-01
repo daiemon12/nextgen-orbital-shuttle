@@ -153,13 +153,49 @@ def capture(mach):
 
 
 def ramjet_thrust(mach, z, area, fuel):
-    """Net thrust N and specific impulse s for an intake of this area in m2."""
-    if mach < 1.0:
+    """Net thrust N and specific impulse s for an intake of this area in m2.
+    Shut above Mach 6, where the pressure recovery law no longer holds."""
+    if mach < 1.0 or mach > 6.0:
         return 0.0, 1.0
     _, rho, a = air(z)
     flow = rho * mach * a * area * capture(mach)
     spec, isp = ramjet(mach, z, fuel)
     return max(0.0, flow * spec), isp
+
+
+# --------------------------------------------------------------- scramjet
+
+# Hydrogen, calculated in [CC24]: 2 983.5 s at Mach 5 and 25.5 km, 1 206.5 s at Mach 10
+# and 35 km; straight line between (A). No flight has published a value.
+SCRAM_MACH, SCRAM_ISP = (5.0, 10.0), (2983.5, 1206.5)
+
+
+def scramjet_thrust(mach, q, speed, area):
+    """Net thrust N and impulse s of a hydrogen scramjet burning all the air it catches
+    (stoichiometric, 90 % burnt as in [CC52]: the fuel is paid in full)."""
+    if mach < SCRAM_MACH[0]:
+        return 0.0, 1.0
+    isp = table(mach, SCRAM_MACH, SCRAM_ISP)
+    flow = 2.0 * q / speed * area                   # density x speed = 2 q / speed
+    return flow * FUELS["hydrogen"][1] * G0 * isp, isp
+
+
+def scramjet_cycle(mach, z, squeeze=7.0, inlet=0.90, burn=0.90, nozzle=0.90):
+    """Impulse s by the textbook method: compression to squeeze times the outside
+    temperature, burning at constant pressure, expansion. Efficiencies A. This leaves out
+    friction in the duct and cooling, so it is an upper value, used as a variation."""
+    p, rho, a = air(z)
+    t0, v0, cp, gas = p / (rho * 287.053), mach * a, 1100.0, 287.053
+    heat, f = FUELS["hydrogen"]
+    p3 = (squeeze / (squeeze * (1.0 - inlet) + inlet)) ** (cp / gas)
+    v3 = math.sqrt(max(0.0, v0 * v0 - 2.0 * cp * t0 * (squeeze - 1.0)))
+    v4 = v3 / (1.0 + f)
+    cp = 1400.0                                     # burnt gas, A
+    t4 = (1100.0 * t0 * squeeze + 0.5 * v3 * v3 + burn * f * heat) / (1.0 + f) - 0.5 * v4 * v4
+    t4 /= cp
+    drop = nozzle * (1.0 - p3 ** (-gas * 1.15 / cp))    # lighter gas: 1.15, A
+    v9 = math.sqrt(v4 * v4 + 2.0 * cp * t4 * drop)
+    return ((1.0 + f) * v9 - v0) / (f * G0)
 
 
 # ------------------------------------------------------------------ checks
@@ -186,6 +222,11 @@ def main():
         print(f"Mach {mach:3.1f} at {z/1000:5.1f} km: {turbojet_ratio(mach, air(z)[0]):5.2f}"
               f"  {turbojet_isp(mach):5.0f} s")
     print("Published afterburning Isp: 2 326 s static [CC02], about 1 800 s transonic [CC07]")
+    print("\nHydrogen scramjet, q = 71.8 kPa: impulse used [CC24], textbook cycle, kN per m2 used")
+    for mach in (6.0, 7.0, 8.0, 10.0):
+        z = altitude_for_q(mach, 71.8e3)
+        thrust, isp = scramjet_thrust(mach, 71.8e3, mach * air(z)[2], 1.0)
+        print(f"Mach {mach:4.1f}: {isp:5.0f} s {scramjet_cycle(mach, z):6.0f} s {thrust/1e3:6.0f}")
     print(f"\nO2/CH4 sea-level thrust ratio {SL_RATIO_CH4:.3f}, "
           f"sea-level Isp {BOOST_CH4.isp_sl():.0f} s")
 

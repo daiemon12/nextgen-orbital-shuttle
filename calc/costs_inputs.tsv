@@ -2,6 +2,9 @@
 # vehicle = option, payload, structure factor (1.00 = published mass relations as they are,
 # 0.70 = structures 30 % lighter than they say). The orbiter burns hydrogen and the rocket first
 # stages methane, unless a fuel ends the name: then both burn that fuel.
+# D1, D2, D3 = family D, aircraft with the line of the SR-71 (concept.py). Their last field is
+# the level of technology: N0 = published relations, N1 = best parts flown or tested by 2027.
+# Their jet engines follow the relations; calc/nacelle.py draws them about twice as heavy.
 # The margin is a part of its own. The note tells the carrier aircraft from the rocket stage.
 # To set lives, add rows of kind "life" (flights), items: booster, orbiter, rocket engines,
 # jet engines. Without them costs.py uses its own three cases. Published design lives: MAKS
@@ -782,3 +785,185 @@ R4b_5t_0.70	orbiter	unpriced	storable propellant	2278	kg	C	orbit change, return
 R4b_5t_0.70	booster	count	jet engines	16	engines	C	349 kN afterburning turbojets [BT4]
 R4b_5t_0.70	booster	count	rocket engines	9	engines	C	oxygen and methane
 R4b_5t_0.70	orbiter	count	rocket engines	3	engines	C	oxygen and LH2
+# D1_5t_N0: does not close, no size carries the payload
+# D1_5t_N1: does not close, no size carries the payload
+D2_5t_N0	all	payload	payload	5000	kg	C	
+D2_5t_N0	all	count	take-off mass	1502386	kg	C	
+D2_5t_N0	booster	mass	wing	233259	kg	C	jet stage
+D2_5t_N0	booster	mass	body	100856	kg	C	jet stage
+D2_5t_N0	booster	mass	fins	26005	kg	C	jet stage
+D2_5t_N0	booster	mass	thermal protection	40235	kg	C	jet stage
+D2_5t_N0	booster	mass	landing gear	88546	kg	C	jet stage
+D2_5t_N0	booster	mass	tanks	30385	kg	C	jet stage
+D2_5t_N0	booster	mass	turbojets, intakes	170081	kg	C	jet stage
+D2_5t_N0	booster	mass	ramjets	32172	kg	C	jet stage
+D2_5t_N0	booster	mass	thrust structure	5665	kg	C	jet stage
+D2_5t_N0	booster	mass	hydraulics	1071	kg	C	jet stage
+D2_5t_N0	booster	mass	avionics, electrical	6147	kg	C	jet stage
+D2_5t_N0	booster	mass	equipment	15024	kg	C	jet stage
+D2_5t_N0	booster	mass	margin	112417	kg	C	jet stage
+D2_5t_N0	orbiter	mass	tanks and body	26490	kg	C	orbiter
+D2_5t_N0	orbiter	mass	payload bay shell	259	kg	C	orbiter
+D2_5t_N0	orbiter	mass	insulation	1518	kg	C	orbiter
+D2_5t_N0	orbiter	mass	engines	8595	kg	C	orbiter
+D2_5t_N0	orbiter	mass	gimbals	75	kg	C	orbiter
+D2_5t_N0	orbiter	mass	thrust structure	1417	kg	C	orbiter
+D2_5t_N0	orbiter	mass	manoeuvring system	1002	kg	C	orbiter
+D2_5t_N0	orbiter	mass	avionics, electrical	2733	kg	C	orbiter
+D2_5t_N0	orbiter	mass	equipment	4046	kg	C	orbiter
+D2_5t_N0	orbiter	mass	wing	6406	kg	C	orbiter
+D2_5t_N0	orbiter	mass	fin	1161	kg	C	orbiter
+D2_5t_N0	orbiter	mass	thermal protection	8027	kg	C	orbiter
+D2_5t_N0	orbiter	mass	landing gear	3121	kg	C	orbiter
+D2_5t_N0	orbiter	mass	hydraulics	232	kg	C	orbiter
+D2_5t_N0	orbiter	mass	margin	6508	kg	C	orbiter
+D2_5t_N0	booster	propellant	JP	166345	kg	C	Jet A per flight
+D2_5t_N0	booster	propellant	LH2	69544	kg	C	LH2 per flight
+D2_5t_N0	orbiter	propellant	LOX	274026	kg	C	LOX per flight
+D2_5t_N0	orbiter	propellant	LH2	45671	kg	C	LH2 per flight
+D2_5t_N0	orbiter	unpriced	storable propellant	8347	kg	C	orbit change, return
+D2_5t_N0	booster	count	jet engines	26	engines	C	349 kN afterburning turbojets [BT4]
+D2_5t_N0	orbiter	count	rocket engines	3	engines	C	oxygen and LH2
+D2_5t_N1	all	payload	payload	5000	kg	C	
+D2_5t_N1	all	count	take-off mass	387658	kg	C	
+D2_5t_N1	booster	mass	wing	34873	kg	C	jet stage
+D2_5t_N1	booster	mass	body	19455	kg	C	jet stage
+D2_5t_N1	booster	mass	fins	4752	kg	C	jet stage
+D2_5t_N1	booster	mass	thermal protection	10382	kg	C	jet stage
+D2_5t_N1	booster	mass	landing gear	19315	kg	C	jet stage
+D2_5t_N1	booster	mass	tanks	5331	kg	C	jet stage
+D2_5t_N1	booster	mass	turbojets, intakes	25600	kg	C	jet stage
+D2_5t_N1	booster	mass	ramjets	8301	kg	C	jet stage
+D2_5t_N1	booster	mass	thrust structure	703	kg	C	jet stage
+D2_5t_N1	booster	mass	hydraulics	485	kg	C	jet stage
+D2_5t_N1	booster	mass	avionics, electrical	2949	kg	C	jet stage
+D2_5t_N1	booster	mass	equipment	3877	kg	C	jet stage
+D2_5t_N1	booster	mass	margin	20403	kg	C	jet stage
+D2_5t_N1	orbiter	mass	tanks and body	8472	kg	C	orbiter
+D2_5t_N1	orbiter	mass	payload bay shell	280	kg	C	orbiter
+D2_5t_N1	orbiter	mass	insulation	900	kg	C	orbiter
+D2_5t_N1	orbiter	mass	engines	3302	kg	C	orbiter
+D2_5t_N1	orbiter	mass	gimbals	34	kg	C	orbiter
+D2_5t_N1	orbiter	mass	thrust structure	483	kg	C	orbiter
+D2_5t_N1	orbiter	mass	manoeuvring system	427	kg	C	orbiter
+D2_5t_N1	orbiter	mass	avionics, electrical	1802	kg	C	orbiter
+D2_5t_N1	orbiter	mass	equipment	1725	kg	C	orbiter
+D2_5t_N1	orbiter	mass	wing	1780	kg	C	orbiter
+D2_5t_N1	orbiter	mass	fin	367	kg	C	orbiter
+D2_5t_N1	orbiter	mass	thermal protection	4225	kg	C	orbiter
+D2_5t_N1	orbiter	mass	landing gear	1197	kg	C	orbiter
+D2_5t_N1	orbiter	mass	hydraulics	149	kg	C	orbiter
+D2_5t_N1	orbiter	mass	margin	2514	kg	C	orbiter
+D2_5t_N1	booster	propellant	JP	42578	kg	C	Jet A per flight
+D2_5t_N1	booster	propellant	LH2	16104	kg	C	LH2 per flight
+D2_5t_N1	orbiter	propellant	LOX	116854	kg	C	LOX per flight
+D2_5t_N1	orbiter	propellant	LH2	19476	kg	C	LH2 per flight
+D2_5t_N1	orbiter	unpriced	storable propellant	3559	kg	C	orbit change, return
+D2_5t_N1	booster	count	jet engines	4	engines	C	349 kN afterburning turbojets [BT4]
+D2_5t_N1	orbiter	count	rocket engines	3	engines	C	oxygen and LH2
+D3_5t_N0	all	payload	payload	5000	kg	C	
+D3_5t_N0	all	count	take-off mass	396995	kg	C	
+D3_5t_N0	booster	mass	wing	45554	kg	C	jet stage
+D3_5t_N0	booster	mass	body	24935	kg	C	jet stage
+D3_5t_N0	booster	mass	fins	6096	kg	C	jet stage
+D3_5t_N0	booster	mass	thermal protection	10632	kg	C	jet stage
+D3_5t_N0	booster	mass	landing gear	19838	kg	C	jet stage
+D3_5t_N0	booster	mass	tanks	5525	kg	C	jet stage
+D3_5t_N0	booster	mass	turbojets, intakes	44943	kg	C	jet stage
+D3_5t_N0	booster	mass	ramjets	5668	kg	C	jet stage
+D3_5t_N0	booster	mass	thrust structure	1520	kg	C	jet stage
+D3_5t_N0	booster	mass	hydraulics	492	kg	C	jet stage
+D3_5t_N0	booster	mass	avionics, electrical	2987	kg	C	jet stage
+D3_5t_N0	booster	mass	equipment	3970	kg	C	jet stage
+D3_5t_N0	booster	mass	margin	25824	kg	C	jet stage
+D3_5t_N0	booster	mass	tanks and body	2052	kg	C	rocket stage
+D3_5t_N0	booster	mass	insulation	90	kg	C	rocket stage
+D3_5t_N0	booster	mass	wing	1987	kg	C	rocket stage
+D3_5t_N0	booster	mass	fins	547	kg	C	rocket stage
+D3_5t_N0	booster	mass	thermal protection	1778	kg	C	rocket stage
+D3_5t_N0	booster	mass	landing gear	455	kg	C	rocket stage
+D3_5t_N0	booster	mass	engines	2232	kg	C	rocket stage
+D3_5t_N0	booster	mass	gimbals	34	kg	C	rocket stage
+D3_5t_N0	booster	mass	thrust structure	445	kg	C	rocket stage
+D3_5t_N0	booster	mass	hydraulics	133	kg	C	rocket stage
+D3_5t_N0	booster	mass	avionics, electrical	1603	kg	C	rocket stage
+D3_5t_N0	booster	mass	equipment	659	kg	C	rocket stage
+D3_5t_N0	booster	mass	margin	1802	kg	C	rocket stage
+D3_5t_N0	orbiter	mass	tanks and body	2823	kg	C	orbiter
+D3_5t_N0	orbiter	mass	payload bay shell	531	kg	C	orbiter
+D3_5t_N0	orbiter	mass	insulation	434	kg	C	orbiter
+D3_5t_N0	orbiter	mass	engines	949	kg	C	orbiter
+D3_5t_N0	orbiter	mass	gimbals	9	kg	C	orbiter
+D3_5t_N0	orbiter	mass	thrust structure	156	kg	C	orbiter
+D3_5t_N0	orbiter	mass	manoeuvring system	209	kg	C	orbiter
+D3_5t_N0	orbiter	mass	avionics, electrical	1019	kg	C	orbiter
+D3_5t_N0	orbiter	mass	equipment	521	kg	C	orbiter
+D3_5t_N0	orbiter	mass	wing	685	kg	C	orbiter
+D3_5t_N0	orbiter	mass	fin	215	kg	C	orbiter
+D3_5t_N0	orbiter	mass	thermal protection	2062	kg	C	orbiter
+D3_5t_N0	orbiter	mass	landing gear	548	kg	C	orbiter
+D3_5t_N0	orbiter	mass	hydraulics	99	kg	C	orbiter
+D3_5t_N0	orbiter	mass	margin	1026	kg	C	orbiter
+D3_5t_N0	booster	propellant	JP	38440	kg	C	Jet A per flight
+D3_5t_N0	booster	propellant	LH2	12279	kg	C	LH2 per flight
+D3_5t_N0	booster	propellant	LOX	64071	kg	C	LOX per flight
+D3_5t_N0	booster	propellant	LCH4	18306	kg	C	LCH4 per flight
+D3_5t_N0	orbiter	propellant	LOX	29206	kg	C	LOX per flight
+D3_5t_N0	orbiter	propellant	LH2	4868	kg	C	LH2 per flight
+D3_5t_N0	orbiter	unpriced	storable propellant	1740	kg	C	orbit change, return
+D3_5t_N0	booster	count	jet engines	7	engines	C	349 kN afterburning turbojets [BT4]
+D3_5t_N0	booster	count	rocket engines	9	engines	C	oxygen and methane
+D3_5t_N0	orbiter	count	rocket engines	3	engines	C	oxygen and LH2
+D3_5t_N1	all	payload	payload	5000	kg	C	
+D3_5t_N1	all	count	take-off mass	246633	kg	C	
+D3_5t_N1	booster	mass	wing	19987	kg	C	jet stage
+D3_5t_N1	booster	mass	body	12101	kg	C	jet stage
+D3_5t_N1	booster	mass	fins	2903	kg	C	jet stage
+D3_5t_N1	booster	mass	thermal protection	6605	kg	C	jet stage
+D3_5t_N1	booster	mass	landing gear	11618	kg	C	jet stage
+D3_5t_N1	booster	mass	tanks	2407	kg	C	jet stage
+D3_5t_N1	booster	mass	turbojets, intakes	16287	kg	C	jet stage
+D3_5t_N1	booster	mass	ramjets	1760	kg	C	jet stage
+D3_5t_N1	booster	mass	thrust structure	457	kg	C	jet stage
+D3_5t_N1	booster	mass	hydraulics	373	kg	C	jet stage
+D3_5t_N1	booster	mass	avionics, electrical	2322	kg	C	jet stage
+D3_5t_N1	booster	mass	equipment	2466	kg	C	jet stage
+D3_5t_N1	booster	mass	margin	11893	kg	C	jet stage
+D3_5t_N1	booster	mass	tanks and body	1131	kg	C	rocket stage
+D3_5t_N1	booster	mass	insulation	74	kg	C	rocket stage
+D3_5t_N1	booster	mass	wing	1221	kg	C	rocket stage
+D3_5t_N1	booster	mass	fins	347	kg	C	rocket stage
+D3_5t_N1	booster	mass	thermal protection	1442	kg	C	rocket stage
+D3_5t_N1	booster	mass	landing gear	294	kg	C	rocket stage
+D3_5t_N1	booster	mass	engines	1097	kg	C	rocket stage
+D3_5t_N1	booster	mass	gimbals	35	kg	C	rocket stage
+D3_5t_N1	booster	mass	thrust structure	360	kg	C	rocket stage
+D3_5t_N1	booster	mass	hydraulics	117	kg	C	rocket stage
+D3_5t_N1	booster	mass	avionics, electrical	1441	kg	C	rocket stage
+D3_5t_N1	booster	mass	equipment	593	kg	C	rocket stage
+D3_5t_N1	booster	mass	margin	1223	kg	C	rocket stage
+D3_5t_N1	orbiter	mass	tanks and body	2096	kg	C	orbiter
+D3_5t_N1	orbiter	mass	payload bay shell	426	kg	C	orbiter
+D3_5t_N1	orbiter	mass	insulation	432	kg	C	orbiter
+D3_5t_N1	orbiter	mass	engines	820	kg	C	orbiter
+D3_5t_N1	orbiter	mass	gimbals	9	kg	C	orbiter
+D3_5t_N1	orbiter	mass	thrust structure	120	kg	C	orbiter
+D3_5t_N1	orbiter	mass	manoeuvring system	189	kg	C	orbiter
+D3_5t_N1	orbiter	mass	avionics, electrical	1000	kg	C	orbiter
+D3_5t_N1	orbiter	mass	equipment	500	kg	C	orbiter
+D3_5t_N1	orbiter	mass	wing	482	kg	C	orbiter
+D3_5t_N1	orbiter	mass	fin	153	kg	C	orbiter
+D3_5t_N1	orbiter	mass	thermal protection	1988	kg	C	orbiter
+D3_5t_N1	orbiter	mass	landing gear	487	kg	C	orbiter
+D3_5t_N1	orbiter	mass	hydraulics	95	kg	C	orbiter
+D3_5t_N1	orbiter	mass	margin	880	kg	C	orbiter
+D3_5t_N1	booster	propellant	JP	28710	kg	C	Jet A per flight
+D3_5t_N1	booster	propellant	LH2	6850	kg	C	LH2 per flight
+D3_5t_N1	booster	propellant	LOX	47091	kg	C	LOX per flight
+D3_5t_N1	booster	propellant	LCH4	13455	kg	C	LCH4 per flight
+D3_5t_N1	orbiter	propellant	LOX	28906	kg	C	LOX per flight
+D3_5t_N1	orbiter	propellant	LH2	4818	kg	C	LH2 per flight
+D3_5t_N1	orbiter	unpriced	storable propellant	1571	kg	C	orbit change, return
+D3_5t_N1	booster	count	jet engines	3	engines	C	349 kN afterburning turbojets [BT4]
+D3_5t_N1	booster	count	rocket engines	9	engines	C	oxygen and methane
+D3_5t_N1	orbiter	count	rocket engines	3	engines	C	oxygen and LH2

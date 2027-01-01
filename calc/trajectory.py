@@ -15,7 +15,7 @@ from functools import lru_cache
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atmosphere import G0, air, altitude_for_q  # noqa: E402
 from engines import (F1_X5, MERLIN_VAC, MERLIN_X9, LBF, Rocket, ramjet_thrust,  # noqa: E402
-                     table, turbojet_isp, turbojet_ratio, TJ_MACH_MAX)
+                     scramjet_thrust, table, turbojet_isp, turbojet_ratio, TJ_MACH_MAX)
 
 LB = 0.45359237
 MU = 3.986004e14            # m3/s2, Earth gravity constant (textbook)
@@ -393,13 +393,13 @@ def release(mach, z0, gamma0, rot):
     return [RE + z0, v * math.sin(gamma0), v * math.cos(gamma0) + rot, 1.0]
 
 
-def pull_up(t, y, engine, angle, rot, body, m_min, log=None):
-    """Turn up to the path angle with the wing (thrust along the speed)."""
+def pull_up(t, y, engine, angle, rot, body, m_min, log=None, load=2.0):
+    """Turn up to the path angle with the wing (thrust along the speed), load in g."""
     cda, wing, drag, amax, qmax = body
     target = math.radians(angle)
     if relative(y, rot)[2] >= target:
         return t, y
-    ph = Phase(engine, cda, "lift", amax * G0, qmax, wing=wing, load=2.0, drag=drag)
+    ph = Phase(engine, cda, "lift", amax * G0, qmax, wing=wing, load=load, drag=drag)
     return burn(t, y, ph, rot, 1.0,
                 lambda _, s: max(relative(s, rot)[2] - target, m_min - s[3]), log)
 
@@ -415,33 +415,46 @@ def climb(t, y, engine, rot, body, m_min, log=None):
     return burn(t, y, ph, rot, 2.0, stop, log)
 
 
-def finish(t, y, engine, rot, body, z_end, z_apogee):
-    """From a clear sky to the low point of the transfer ellipse: final mass."""
+def finish(t, y, engine, rot, body, z_end, z_apogee, then=None):
+    """From a clear sky to the low point of the transfer ellipse: final mass.
+    then = (engine, mass): second way of running the engine below this mass."""
     v_end = perigee_speed(z_end, z_apogee)
-    two = tangent_ascent(t, y, [(engine, body[0], body[3] * G0, None, 0.0)],
-                         rot, z_end, v_end, 6.0, (0.4, 1.2e-3))
+    burns = [(engine, body[0], body[3] * G0, None, 0.0)]
+    if then and y[3] > then[1] * 1.0001:
+        burns = [(engine, body[0], body[3] * G0, then[1], 0.0),
+                 (then[0], body[0], body[3] * G0, None, 0.0)]
+    elif then:
+        burns = [(then[0], body[0], body[3] * G0, None, 0.0)]
+    two = tangent_ascent(t, y, burns, rot, z_end, v_end, 6.0, (0.4, 1.2e-3))
     return None if two is None else two[1][3]
 
 
 @lru_cache(maxsize=None)
 def winged_ascent(mach, z0, gamma0, tw, isp, exit_ratio, cda, wing, rot, drag=1.0,
-                  z_end=100e3, z_apogee=500e3, amax=3.0, qmax=40e3):
+                  z_end=100e3, z_apogee=500e3, amax=3.0, qmax=40e3, load=2.0, second=None):
     """Orbiter released in flight: (final mass / initial mass, climb angle).
 
     tw = vacuum thrust / weight; cda, wing = body section and wing area in m2/kg.
+    load = turn after the release, g. second = (mass share, tw, isp): from this share of
+    the initial mass on, the engine runs in another way (three-propellant engine).
     """
     engine = unit_engine(tw, isp, exit_ratio)
+    low = second[0] if second else 0.2
+    after = unit_engine(second[1], second[2], 0.0) if second else None
     body = (cda, wing, drag, amax, qmax)
     y0 = release(mach, z0, gamma0, rot)
 
     def to_orbit(angle):
-        out = pull_up(0.0, y0, engine, angle, rot, body, 0.3)
+        out = pull_up(0.0, y0, engine, angle, rot, body, 0.3, load=load)
         if out is None or out[1][3] < 0.31:
             return None
-        out = climb(out[0], out[1], engine, rot, body, 0.2)
+        out = climb(out[0], out[1], engine, rot, body, low)
+        if second and out is not None and out[1][3] <= low * 1.0001:
+            out = climb(out[0], out[1], after, rot, body, 0.2)
         if out is None or out[1][3] < 0.21:
             return None
-        return finish(out[0], out[1], engine, rot, body, z_end, z_apogee)
+        return finish(out[0], out[1], engine, rot, body, z_end, z_apogee,
+                      (after, low) if second else None)
 
     top = best(to_orbit, 5.0, 65.0, n=7, rounds=2)
     return (0.0, 0.0) if top is None else top
@@ -457,10 +470,11 @@ def ground_range(log, rot):
 
 @lru_cache(maxsize=None)
 def boosted_ascent(start, tw1, isp1, exit1, cda1, wing1, m_cut, tw2, isp2, exit2,
-                   cda2, rot, drag=1.0, z_end=100e3, z_apogee=500e3):
+                   cda2, rot, drag=1.0, z_end=100e3, z_apogee=500e3, load=2.0):
     """First stage burns down to the mass share m_cut, then the orbiter goes on.
 
-    start = None for a vertical take-off, or (mach, altitude) for a winged one.
+    start = None for a vertical take-off, or (mach, altitude) for a winged one, with the
+    path angle in radians as third value when it is not level. load = turn, g.
     Returns (orbiter final mass / initial mass, steering angle, separation state),
     separation = altitude, speed, path angle, Mach, pressure, range.
     """
@@ -471,8 +485,8 @@ def boosted_ascent(start, tw1, isp1, exit1, cda1, wing1, m_cut, tw2, isp2, exit2
     def boost(angle, log=None):
         if start is None:
             return first_stage(1.0, one, cda1, angle, rot, m_cut, drag=drag, amax=4 * G0, log=log)
-        y0 = release(start[0], start[1], 0.0, rot)
-        out = pull_up(0.0, y0, one, angle, rot, body1, m_cut, log)
+        y0 = release(start[0], start[1], start[2] if len(start) > 2 else 0.0, rot)
+        out = pull_up(0.0, y0, one, angle, rot, body1, m_cut, log, load)
         if out is None or out[1][3] <= m_cut + 1e-4:
             return None
         out = climb(out[0], out[1], one, rot, body1, m_cut, log)
@@ -520,17 +534,38 @@ def drag_ratio(mach, q):
     return ((1.0 - share) * k + share / k) / table(mach, BT_MACH, BT_LD)
 
 
+# A second set, from an aircraft that flew. XB-70 measured in flight [XBF]: drag
+# coefficient 0.016 at Mach 0.93 and 0.028 at Mach 1.06 for a lift coefficient near 0.16,
+# largest lift/drag 9.5 near Mach 0.93 and 6.5 near Mach 2.5. Lift drag: 0.31 x CL2 from the
+# subsonic pair, then linear theory for a thin wing, sqrt(M2-1)/4 x CL2 (textbook). The
+# friction part follows (C), is kept constant after Mach 2.5 (A).
+XB_MACH = (0.93, 1.06, 1.2, 2.5)
+XB_CD0 = (0.0080, 0.0201, 0.0201, 0.0103)
+WING_LOAD = 488.2           # kg/m2 at take-off, as masses.JET_WING_LOAD
+ON_BACK = 1.3               # friction drag with the upper stage half buried in the back, A
+
+
+def flown_drag_ratio(mach, q, mass, on_back=ON_BACK):
+    """Drag / weight at 1 g on the XB-70 polar. mass = share of take-off mass left."""
+    lift = mass * WING_LOAD * G0 / q
+    k = max(0.31, 0.25 * math.sqrt(max(0.0, mach * mach - 1.0)))
+    return (on_back * table(mach, XB_MACH, XB_CD0) + k * lift * lift) / lift
+
+
 @lru_cache(maxsize=None)
 def jet_climb(mach_end, tw, ram_area, ram_fuel, q_end=None, drag=1.0, dip=1.0,
-              dip_time=0.0, thrust=1.0, ram_isp=1.0):
+              dip_time=0.0, thrust=1.0, ram_isp=1.0, scram_area=0.0, polar="paper",
+              scram_gain=1.0, on_back=ON_BACK):
     """Climb of 1 kg of vehicle from Mach 0.3 to mach_end on the fixed path.
 
     tw: static thrust / weight of the turbojets; ram_area: intake m2 per kg.
+    scram_area: intake of the separate hydrogen scramjet duct, lit at Mach 5.
+    polar: "paper" = Beta II, "flown" = XB-70 measurements.
     The thrust is multiplied by dip during dip_time at the hand-over (Mach 3).
     Returns jet fuel, ramjet fuel, time, range, smallest thrust/drag and its Mach,
-    or None when the thrust cannot pass the drag.
+    altitude, scramjet fuel, or None when the thrust cannot pass the drag.
     """
-    m, t, x, jp, rf = 1.0, 0.0, 0.0, 0.0, 0.0
+    m, t, x, jp, rf, sf = 1.0, 0.0, 0.0, 0.0, 0.0, 0.0
     worst, where = 1e9, 0.0
     hand = min(mach_end, TJ_MACH_MAX)
     dm, mach = 0.02, 0.3
@@ -547,7 +582,10 @@ def jet_climb(mach_end, tw, ram_area, ram_fuel, q_end=None, drag=1.0, dip=1.0,
         rj, isp = ramjet_thrust(mach, z, ram_area * thrust, ram_fuel) if ram_area else (0.0, 1.0)
         z2 = altitude_for_q(mach + dm, path(mach + dm))
         v2 = (mach + dm) * air(z2)[2]
-        d = drag * drag_ratio(mach, q / m) * m * G0
+        sj, s_isp = scramjet_thrust(mach, q, v, scram_area * thrust) if scram_area else (0.0, 1.0)
+        sj, s_isp = sj * scram_gain, s_isp * scram_gain
+        d = drag * m * G0 * (drag_ratio(mach, q / m) if polar == "paper"
+                             else flown_drag_ratio(mach, q, m, on_back))
         if not dipped and mach >= hand - 1e-9:
             dipped = True                     # thrust lost at constant speed and height:
             lost = (1.0 - dip) * (tj + rj) * dip_time       # impulse to be paid again
@@ -556,18 +594,20 @@ def jet_climb(mach_end, tw, ram_area, ram_fuel, q_end=None, drag=1.0, dip=1.0,
                 return None
             burnt = rj / (G0 * isp * ram_isp) * extra
             m, rf, t, x = m - burnt, rf + burnt, t + extra, x + extra * v
-        ratio = (tj + rj) / d
+        ratio = (tj + rj + sj) / d
         if ratio < worst:
             worst, where = ratio, mach
         if ratio <= 1.02:
             return None
         gain = 0.5 * (v2 * v2 - v * v) + G0 * (z2 - z)      # energy per kg
-        dt = gain * m / ((tj + rj - d) * 0.5 * (v + v2))
+        dt = gain * m / ((tj + rj + sj - d) * 0.5 * (v + v2))
         fj = tj / (G0 * turbojet_isp(mach)) * dt
         fr = rj / (G0 * isp * ram_isp) * dt
-        m, jp, rf, t, x = m - fj - fr, jp + fj, rf + fr, t + dt, x + v * dt
+        fs = sj / (G0 * s_isp * ram_isp) * dt
+        m, jp, rf, sf = m - fj - fr - fs, jp + fj, rf + fr, sf + fs
+        t, x = t + dt, x + v * dt
         mach, z = mach + dm, z2
-    return jp, rf, t, x, worst, where, z
+    return jp, rf, t, x, worst, where, z, sf
 
 
 def main():

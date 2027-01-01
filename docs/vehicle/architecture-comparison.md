@@ -4,6 +4,8 @@ We want an uncrewed shuttle that takes off from an airport runway, leaves satell
 
 **Every result on this page is calculated.** Nothing was simulated in detail or tested. Programs, sources and checks are in [calc/](../../calc/README.md); ids in brackets are listed there. 1 t = 1 000 kg. First version: 1 January 2027.
 
+**Added the same day:** the [reference concept](reference-concept.md) adds family D, an aircraft with the line of the SR-71. Its option D3, a Mach 4 aircraft with the rocket stage of R1b, lifts 7.4 t at 575 t with the same rules, against 5.3 t for R1b. With its engines drawn part by part, it also gives 5.3 t. The text below compares the first seven options.
+
 ## 1. The answer
 
 1. **With published mass figures, one option carries a useful payload from an airport: a large subsonic aircraft that carries a small winged rocket stage with the orbiter on it.** With 5 t of satellites to 500 km it weighs 544 t at take-off. An A380 weighs 575 t.
@@ -105,7 +107,7 @@ Hydrogen and oxygen orbiter, methane and oxygen in the rocket first stages, Jet 
 **The flight, for 5 t**
 
 1. The carrier takes off from the runway with 236 t outside, and flies 731 km away from the airport, opposite to the launch direction. That takes about 35 t of fuel out of 79 t, both ways.
-2. At 9.5 km and Mach 0.82 it releases the rocket stage with the orbiter. This is close to the release planned for the Soviet MAKS-M project: 900 km/h at 9.5 km [MAKS]. The stage lights its engines, pulls up at 2 g at most and climbs.
+2. At 9.5 km and Mach 0.82 it releases the rocket stage with the orbiter. This is the cruise of an airliner (assumed). The designers of the Soviet MAKS planned slower: 195 to 217 m/s near 8.2 to 8.6 km, or Mach 0.64 to 0.71, already climbing at 32 to 38° [OD040 to OD045]. With that release the payload at 575 t is 5.0 to 5.1 t instead of 5.3. The stage lights its engines, pulls up at 2 g at most and climbs.
 3. At 66 km and 3.3 km/s (Mach 10.7) the stage has burnt 164 t of propellant and lets the orbiter go.
 4. The orbiter burns 31 t of hydrogen and oxygen, reaches 500 km, releases the satellites.
 

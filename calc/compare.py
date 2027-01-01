@@ -15,6 +15,7 @@ Everything printed here is calculated. Sources: calc/README.md.
     python compare.py payload    payload that fits under the mass limits
     python compare.py edge       R1b alone: every payload, heavier empty masses, sizes
     python compare.py vary       one input changed at a time, and the order of the options
+    python compare.py concept    family D, the SR-71 shape wanted by the project (concept.py)
     python compare.py rate       flights needed for hardware to stop dominating (costs.py)
 """
 import math
@@ -91,6 +92,9 @@ class Case(M.Inputs):
     reserve = 0.01                      # share of 9 000 m/s kept as flight reserve, A
     unused = 0.01                       # propellant left in the orbiter; S-II 1.5 % [AP2]
     machs = (4.0, 4.5, 5.0, 5.5)        # separation of R3, the best one is kept
+    # Release from the carrier aircraft: Mach, altitude in m, path angle in rad. Cruise of an
+    # airliner, A. The designers of MAKS planned slower: see MAKS_M in concept.py.
+    release = (0.82, 9500.0)
     # Fastest separation found in studies of winged reusable first stages, which go
     # from 2.3 to 3.3 km/s [CC14]: beyond, the heat shield relation is not covered.
     sep_max = 3350.0
@@ -159,7 +163,7 @@ def released_orbiter(payload, mach, z, f, c):
     cda, wing = orbiter_shape(175e3, f)
     for tw in (1.2, 1.4, 1.7):
         share = winged_ascent(mach, round(z, -2), 0.0, tw, f["isp"] * c.isp_rocket, f["exit"],
-                              cda, wing, c.rot, c.drag, z_apogee=c.apogee)[0]
+                              cda, wing, c.rot, c.drag, z_apogee=c.apogee, load=c.pull_load)[0]
         o = orbiter_for(payload, share, tw, f, c, pulled=True)
         if o and (top is None or o["gross"] < top["gross"]):
             top = o
@@ -186,14 +190,16 @@ CARRIER_ASPECT = 79.75 ** 2 / 845.0     # span2 / area [A380]; An-225 8.6 [AN225
 
 
 def size_r1(payload, fuel="hydrogen", c=Case):
-    """Subsonic carrier: Mach 0.82 at 9.5 km, release of [MAKS]."""
-    orb = released_orbiter(payload, 0.82, 9500.0, FUELS[fuel], c)
+    """Subsonic carrier: release in airliner cruise, Mach 0.82 at 9.5 km (A). The designers
+    of MAKS planned Mach 0.64 to 0.71 near 8 km, climbing [OD040 to OD045]: see concept.py."""
+    orb = released_orbiter(payload, c.release[0], c.release[1], FUELS[fuel], c)
     if orb is None:
         return None
     parts, gross, jet_a = M.carrier(orb["gross"], c)
     area = gross / CARRIER_LOAD
     return option("R1", payload, orb, parts, gross, {"Jet A": jet_a}, area * 2.2,
-                  math.sqrt(CARRIER_ASPECT * area), 0.24, "area x 2.2 stands for the flaps", jets=6, sep=0.82)
+                  math.sqrt(CARRIER_ASPECT * area), 0.24, "area x 2.2 stands for the flaps", jets=6,
+                  sep=c.release[0])
 
 
 def size_r1b(payload, fuel="hydrogen", c=Case):
@@ -202,7 +208,7 @@ def size_r1b(payload, fuel="hydrogen", c=Case):
     f, b, top = FUELS[fuel], FIRST[c.stage_fuel], None
     for tw1 in (1.2, 1.5):
         for cut in (0.28, 0.31, 0.35, 0.40, 0.45):
-            got = rocket_split(payload, (0.82, 9500.0), tw1, cut, 1.0e-4, M.CARRIED_WING, f, c)
+            got = rocket_split(payload, c.release, tw1, cut, 1.0e-4, M.CARRIED_WING, f, c)
             if got is None:
                 continue
             orb, sep = got
@@ -243,7 +249,7 @@ def jet_booster(load, mach, tw, ram, c):
                       c.dip_time if ram else 0.0, c.thrust_jet, c.isp_jet)
     if climb is None:
         return None
-    jp, rf, _, way, worst, where, _ = climb
+    jp, rf, _, way, worst, where = climb[:6]
     jp /= c.isp_jet
 
     def build(w0):
@@ -317,7 +323,7 @@ def rocket_split(payload, start, tw1, cut, cda, wing, f, c):
     for tw2 in (0.9, 1.2):
         share, _, sep = boosted_ascent(start, tw1, b["isp"] * c.isp_rocket, 1.0 - b["sea"],
                                        cda, wing, cut, tw2, f["isp"] * c.isp_rocket, f["exit"],
-                                       cda2, c.rot, c.drag, z_apogee=c.apogee)
+                                       cda2, c.rot, c.drag, z_apogee=c.apogee, load=c.pull_load)
         if sep is None or sep[1] > c.sep_max:
             continue
         o = orbiter_for(payload, share, tw2, f, c)
@@ -518,6 +524,9 @@ def largest_payload(name, limit, fuel, changes):
 
 
 def sized(name, payload, fuel, changes):
+    if name[0] == "D":
+        import concept
+        return concept.sized(name, payload, changes["structure"])
     return SIZERS[name](payload, fuel, variant(**changes))
 
 
@@ -567,6 +576,9 @@ FILE_HEAD = """\
 # vehicle = option, payload, structure factor (1.00 = published mass relations as they are,
 # 0.70 = structures 30 % lighter than they say). The orbiter burns hydrogen and the rocket first
 # stages methane, unless a fuel ends the name: then both burn that fuel.
+# D1, D2, D3 = family D, aircraft with the line of the SR-71 (concept.py). Their last field is
+# the level of technology: N0 = published relations, N1 = best parts flown or tested by 2027.
+# Their jet engines follow the relations; calc/nacelle.py draws them about twice as heavy.
 # The margin is a part of its own. The note tells the carrier aircraft from the rocket stage.
 # To set lives, add rows of kind "life" (flights), items: booster, orbiter, rocket engines,
 # jet engines. Without them costs.py uses its own three cases. Published design lives: MAKS
@@ -576,6 +588,9 @@ FILE_HEAD = """\
 
 def stages(r):
     """(stage for costs.py, plain name, parts) of everything that flies."""
+    if r["name"] == "D3":
+        return [("booster", "jet stage", r["mother"]["parts"]), ("booster", "rocket stage", r["stage"]),
+                ("orbiter", "orbiter", r["orbiter"]["parts"])]
     first = "carrier aircraft" if r["name"] == "R1" else \
         "rocket stage" if r["rockets"] else "jet stage"
     out = [("booster", first, r["stage"]), ("orbiter", "orbiter", r["orbiter"]["parts"])]
@@ -592,7 +607,8 @@ def propellants(r):
 
 def label(case):
     name, payload, k, fuel, _ = case
-    return f"{name}_{payload/1000:g}t_{k:.2f}" + ("" if fuel == "hydrogen" else "_" + fuel)
+    level = k if isinstance(k, str) else f"{k:.2f}"
+    return f"{name}_{payload/1000:g}t_{level}" + ("" if fuel == "hydrogen" else "_" + fuel)
 
 
 def cost_rows(name, r):
@@ -626,7 +642,8 @@ COST_CASES = (tuple(("R1b", 1000.0 * p, 1.0, H2, "methane") for p in (5, 2, 3, 4
               + tuple(("R1b", 5e3, 1.0, f, f) for f in ("methane", "kerosene"))
               + tuple(("A", p, 1.0, H2, "methane") for p in (5e3, 10e3))
               + tuple((n, 5e3, 1.0, H2, "methane") for n in ("R1", "R2", "R3", "R4a", "R4b"))
-              + tuple((n, 5e3, 0.7, H2, "methane") for n in ("A",) + NAMES))
+              + tuple((n, 5e3, 0.7, H2, "methane") for n in ("A",) + NAMES)
+              + tuple((n, 5e3, lv, H2, "methane") for n in ("D1", "D2", "D3") for lv in ("N0", "N1")))
 
 
 def write_costs(found):
@@ -650,17 +667,18 @@ def work(group):
 
 def run(jobs):
     """Same results as a plain loop over (function, arguments), on several cores.
-    Jobs that share their flights go to the same core."""
+    Jobs that share their flights go to the same core. CALC_WORKERS limits the cores."""
+    cores = int(os.environ.get("CALC_WORKERS", min(11, (os.cpu_count() or 2) - 1)))
     groups = {}
     for i, (fun, a) in enumerate(jobs):
         ch = a[3] if len(a) > 3 else {}
         key = (a[0], a[2], ch.get("drag"), ch.get("isp_rocket"), ch.get("rot"), ch.get("sep_max"),
-               ch.get("stage_fuel")) \
+               ch.get("stage_fuel"), ch.get("release")) \
             if ch or len(a) > 3 else (fun.__name__, a)
         groups.setdefault(key, []).append(i)
     order = sorted(groups.values(), key=lambda g: -len(g))
     out = [None] * len(jobs)
-    with ProcessPoolExecutor(max_workers=max(1, min(11, (os.cpu_count() or 2) - 1))) as ex:
+    with ProcessPoolExecutor(max_workers=max(1, cores)) as ex:
         for g, res in zip(order, ex.map(work, [[jobs[i] for i in g] for g in order])):
             for i, r in zip(g, res):
                 out[i] = r
@@ -883,7 +901,14 @@ def main_rate():
                   + "".join(f"{x[2]/v.payload:10,.0f}" for x in (a, b)))
 
 
-MODES = {"sizes": main_sizes, "payload": main_payload, "edge": main_edge, "vary": main_vary, "rate": main_rate}
+def main_concept():
+    """Family D: see concept.py."""
+    import concept
+    concept.main()
+
+
+MODES = {"sizes": main_sizes, "concept": main_concept, "payload": main_payload,
+         "edge": main_edge, "vary": main_vary, "rate": main_rate}
 
 
 if __name__ == "__main__":

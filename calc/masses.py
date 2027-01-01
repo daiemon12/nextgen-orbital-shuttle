@@ -148,6 +148,19 @@ class Inputs:
     dry_orbiter = 1.0
     dry_jet = 1.0
     dry_stage = 1.0
+    # factors on one family of parts, all vehicles but the subsonic carrier (concept.py)
+    tanks = 1.0                 # tanks, and the tanks that are also the body
+    frame = 1.0                 # wings, fins, bodies without tanks, shells, thrust structures
+    gear = 1.0
+    shield = 1.0                # thermal protection
+    rockets = 1.0               # rocket engines
+    jets = 1.0                  # turbojets, ramjets and scramjets
+    systems = 1.0               # hydraulics, avionics, electrical, equipment
+    engine_mass = {}            # kg per N of thrust by fuel, instead of the relation
+    aspect = None               # span2/area of the air-breathing stage; None: JET_WING
+    scram_unit = 138.8          # kg per m2 of scramjet intake, cooling included [CC52], S
+    pull_load = 2.0             # g, turn after the release in flight, A
+    down = None                 # kg landed from the payload; None: all of it (abort)
     trolley = False             # True: a cart left on the runway carries the take-off load
     bay_density = 100.0         # kg/m3 of stacked satellites, A
     tps_orbiter = 3.0 * LB / FT2     # 3 lb/ft2, Shuttle orbiter input [HASA], S
@@ -175,6 +188,13 @@ def close(parts, margin, factor):
     return parts
 
 
+def rocket_engines(count, thrust, eps, fuel, inp):
+    """Mass of count engines giving this vacuum thrust together."""
+    if fuel in inp.engine_mass:
+        return inp.rockets * inp.engine_mass[fuel] * thrust
+    return inp.rockets * count * rocket_engine(thrust / count, eps, fuel)
+
+
 # ------------------------------------------------- rocket first stage, vertical
 
 def rocket_stage(prop, ratio, fuel, thrust, eps, pc, engines, diameter, above,
@@ -190,13 +210,13 @@ def rocket_stage(prop, ratio, fuel, thrust, eps, pc, engines, diameter, above,
     gross = prop + above
     length = l_ox + l_fu + 3.0 * diameter
     parts = {
-        "tanks": k * (tank(v_ox, "LOX") + tank(v_fu, fuel)),
+        "tanks": k * inp.tanks * (tank(v_ox, "LOX") + tank(v_fu, fuel)),
         "insulation": insulation(a_ox, "LOX") + insulation(a_fu, fuel),
-        "skirt, intertank, interstage": k * 3.0 * shell,
-        "thrust structure": k * rocket_thrust_structure(thrust),
-        "engines": engines * rocket_engine(thrust / engines, eps, fuel),
+        "skirt, intertank, interstage": k * inp.frame * 3.0 * shell,
+        "thrust structure": k * inp.frame * rocket_thrust_structure(thrust),
+        "engines": rocket_engines(engines, thrust, eps, fuel, inp),
         "gimbals": engines * gimbal(thrust / engines, pc),
-        "avionics, wiring": avionics(gross) + wiring(gross, length),
+        "avionics, wiring": inp.systems * (avionics(gross) + wiring(gross, length)),
     }
     parts["margin"] = (inp.margin_booster if margin is None else margin) * total(parts)
     if recovery:
@@ -228,8 +248,8 @@ def orbiter_body(prop, bay_volume, ratio=ORBITER_RATIO, fuel="LH2"):
 # The wing relation was fitted on aircraft whose mass without fuel is about 60 % of
 # take-off mass (HYCAT-4 0.62, supersonic transport 0.53 [HASA]). A rocket stage is
 # emptier, but its wing still lifts the full load when it leaves a runway or a carrier.
+# Its ultimate load is the turn of trajectory.py (Inputs.pull_load) x 1.5, textbook.
 LIFTED_SHARE = 0.6
-PULL_UP_ULF = 3.0           # 2 g pull-up of trajectory.py x 1.5 on ultimate load, textbook
 
 
 def orbiter(prop, oms, payload, thrust, gross, inp=Inputs, engines=3, eps=69.0,
@@ -241,31 +261,33 @@ def orbiter(prop, oms, payload, thrust, gross, inp=Inputs, engines=3, eps=69.0,
     v_ox, v_fu, length, d, wet = orbiter_body(prop, bay, ratio, fuel)
     bay_len = bay / (0.25 * math.pi * d * d)
     fixed = {
-        "tanks and body": k * (TANK_ORBITER["LOX"] * v_ox + TANK_ORBITER[fuel] * v_fu),
-        "payload bay shell": k * fairing(math.pi * d * bay_len),
-        "insulation": insulation(wet * 0.8, "LH2" if fuel == "LH2" else "LOX"),
-        "engines": engines * rocket_engine(thrust / engines, eps, fuel),
+        "tanks and body": k * inp.tanks * (TANK_ORBITER["LOX"] * v_ox + TANK_ORBITER[fuel] * v_fu),
+        "payload bay shell": k * inp.frame * fairing(math.pi * d * bay_len),
+        "insulation": insulation(wet * 0.8, "LOX" if fuel in ("LCH4", "RP1") else "LH2"),
+        "engines": rocket_engines(engines, thrust, eps, fuel, inp),
         "gimbals": engines * gimbal(thrust / engines, pc),
-        "thrust structure": k * rocket_thrust_structure(thrust),
+        "thrust structure": k * inp.frame * rocket_thrust_structure(thrust),
         "manoeuvring system": 0.12 * oms,            # tanks and thrusters, A
-        "avionics, electrical": avionics(gross) + electrical(gross, length),
-        "equipment": equipment(gross),
+        "avionics, electrical": inp.systems * (avionics(gross) + electrical(gross, length)),
+        "equipment": inp.systems * equipment(gross),
     }
-    landing = 1.45 * total(fixed) + payload
+    down = payload if inp.down is None else min(payload, inp.down)
+    landing = 1.45 * total(fixed) + down
     for _ in range(12):                 # the wing carries its own mass
         area = landing / WING_LOAD_ORBITER
         span = math.sqrt(1.96 * area)
         parts = dict(fixed)
         lifted = [wing(landing, area, 1.96, 0.2, 0.11, 21.0, 5.25)]
         if pulled:
-            lifted.append(wing(LIFTED_SHARE * gross, area, 1.96, 0.2, 0.11, 21.0, PULL_UP_ULF))
-        parts["wing"] = k * max(lifted)
-        parts["fin"] = k * fin(0.13 * area)
-        parts["thermal protection"] = thermal_protection(inp.tps_orbiter, wet, area)
-        parts["landing gear"] = k * landing_gear(landing)
-        parts["hydraulics"] = hydraulics(1.13 * area, length, span)
+            lifted.append(wing(LIFTED_SHARE * gross, area, 1.96, 0.2, 0.11, 21.0,
+                               1.5 * inp.pull_load))
+        parts["wing"] = k * inp.frame * max(lifted)
+        parts["fin"] = k * inp.frame * fin(0.13 * area)
+        parts["thermal protection"] = inp.shield * thermal_protection(inp.tps_orbiter, wet, area)
+        parts["landing gear"] = k * inp.gear * landing_gear(landing)
+        parts["hydraulics"] = inp.systems * hydraulics(1.13 * area, length, span)
         close(parts, inp.margin_orbiter, inp.dry_orbiter)
-        new = total(parts) + payload    # must land with its payload after an abort
+        new = total(parts) + down       # must land with its payload after an abort
         if abs(new - landing) < 2e-4 * new:
             break
         landing = new
@@ -285,30 +307,43 @@ TANK_JET = {"JP": 0.0176 * RHO["JP"],    # 1.76 % of kerosene, supersonic transp
             "LH2": 1.75 * LB / FT3}      # of [HASA table 12]; HYCAT-4 for hydrogen
 
 
-def jet_stage(gross, jp, lh2, jet_thrust, ram_thrust, inp=Inputs):
-    """Parts of the runway first stage. gross = take-off mass with the orbiter."""
-    k = inp.structure * inp.structure_jet
+def jet_body(gross, jp, lh2, volume=0.0):
+    """Body length and wetted area of the runway stage; volume = other contents in m3."""
     area = gross / JET_WING_LOAD
     length = JET_LENGTH * math.sqrt(area)
-    need = (jp / RHO["JP"] + lh2 / RHO["LH2"]) * ULLAGE / 0.7     # 70 % filled, A
+    need = ((jp / RHO["JP"] + lh2 / RHO["LH2"]) * ULLAGE + volume) / 0.7     # 70 % filled, A
     hold = 0.8 * 0.25 * math.pi * length ** 3 / JET_FINENESS ** 2
     length *= max(1.0, need / hold) ** (1.0 / 3.0)
-    wet = 0.8 * math.pi * length * length / JET_FINENESS
-    span = math.sqrt(JET_WING["aspect"] * area)
+    return length, 0.8 * math.pi * length * length / JET_FINENESS
+
+
+def jet_stage(gross, jp, lh2, jet_thrust, ram_thrust, inp=Inputs, scram_area=0.0, volume=0.0):
+    """Parts of the runway first stage. gross = take-off mass with the orbiter.
+    scram_area = intake of a separate scramjet duct, m2; the heat shield is then the
+    heavier one, because the stage goes beyond the Mach 6 of the transport."""
+    k = inp.structure * inp.structure_jet
+    area = gross / JET_WING_LOAD
+    length, wet = jet_body(gross, jp, lh2, volume)
+    plan = JET_WING if inp.aspect is None else dict(JET_WING, aspect=inp.aspect)
+    span = math.sqrt(plan["aspect"] * area)
+    unit = inp.tps_glider if scram_area else inp.tps_jet
     parts = {
-        "wing": k * wing(gross - jp - lh2, area, **JET_WING),
-        "body": k * body(length, length / JET_FINENESS, wet, JET_WING["ulf"], JET_MF),
-        "fins": k * fin(0.16 * area),
-        "thermal protection": thermal_protection(inp.tps_jet, wet, area),
-        "landing gear": k * gear_for(gross, 0.4 * gross, inp),
-        "tanks": k * (TANK_JET["JP"] * jp / RHO["JP"] + TANK_JET["LH2"] * lh2 / RHO["LH2"]),
-        "turbojets, intakes": jet_thrust / (G0 * inp.jet_tw),
-        "ramjets": inp.ramjet_share * ram_thrust / G0,
-        "thrust structure": k * jet_thrust_structure(jet_thrust),
-        "hydraulics": hydraulics(1.16 * area, length, span),
-        "avionics, electrical": avionics(gross) + electrical(gross, length),
-        "equipment": equipment(gross),
+        "wing": k * inp.frame * wing(gross - jp - lh2, area, **plan),
+        "body": k * inp.frame * body(length, length / JET_FINENESS, wet, JET_WING["ulf"], JET_MF),
+        "fins": k * inp.frame * fin(0.16 * area),
+        "thermal protection": inp.shield * thermal_protection(unit, wet, area),
+        "landing gear": k * inp.gear * gear_for(gross, 0.4 * gross, inp),
+        "tanks": k * inp.tanks * (TANK_JET["JP"] * jp / RHO["JP"]
+                                  + TANK_JET["LH2"] * lh2 / RHO["LH2"]),
+        "turbojets, intakes": inp.jets * jet_thrust / (G0 * inp.jet_tw),
+        "ramjets": inp.jets * inp.ramjet_share * ram_thrust / G0,
+        "thrust structure": k * inp.frame * jet_thrust_structure(jet_thrust),
+        "hydraulics": inp.systems * hydraulics(1.16 * area, length, span),
+        "avionics, electrical": inp.systems * (avionics(gross) + electrical(gross, length)),
+        "equipment": inp.systems * equipment(gross),
     }
+    if scram_area:
+        parts["scramjets"] = inp.jets * inp.scram_unit * scram_area
     return close(parts, inp.margin_booster, inp.dry_jet)
 
 
@@ -341,25 +376,25 @@ def winged_rocket_stage(gross, prop, ratio, fuel, thrust, eps, pc, engines, jp,
         wing_mass = wing(landing, area, 1.96, 0.2, 0.11, 21.0, 5.25)
         if pulled:
             wing_mass = max(wing_mass, wing(LIFTED_SHARE * gross, area, 1.96, 0.2, 0.11, 21.0,
-                                            PULL_UP_ULF))
+                                            1.5 * inp.pull_load))
         gear = landing_gear(landing)
     span = math.sqrt(JET_WING["aspect"] * area)
     parts = {
-        "tanks and body": k * (TANK_WINGED["LOX"] * v_ox + TANK_WINGED[fuel] * v_fu),
+        "tanks and body": k * inp.tanks * (TANK_WINGED["LOX"] * v_ox + TANK_WINGED[fuel] * v_fu),
         "insulation": insulation(0.5 * wet, "LOX"),
-        "wing": k * wing_mass,
-        "fins": k * fin(0.16 * area),
-        "thermal protection": thermal_protection(inp.tps_glider, wet, area),
-        "landing gear": k * gear,
-        "engines": engines * rocket_engine(thrust / engines, eps, fuel),
+        "wing": k * inp.frame * wing_mass,
+        "fins": k * inp.frame * fin(0.16 * area),
+        "thermal protection": inp.shield * thermal_protection(inp.tps_glider, wet, area),
+        "landing gear": k * inp.gear * gear,
+        "engines": rocket_engines(engines, thrust, eps, fuel, inp),
         "gimbals": engines * gimbal(thrust / engines, pc),
-        "thrust structure": k * (rocket_thrust_structure(thrust)
-                                 + jet_thrust_structure(jet_thrust) * (jet_thrust > 0)),
-        "turbojets, intakes": jet_thrust / (G0 * inp.jet_tw),
-        "jet fuel tanks": k * TANK_JET["JP"] * jp / RHO["JP"],
-        "hydraulics": hydraulics(1.16 * area, length, span),
-        "avionics, electrical": avionics(gross) + electrical(gross, length),
-        "equipment": equipment(gross - prop),
+        "thrust structure": k * inp.frame * (rocket_thrust_structure(thrust)
+                                             + jet_thrust_structure(jet_thrust) * (jet_thrust > 0)),
+        "turbojets, intakes": inp.jets * jet_thrust / (G0 * inp.jet_tw),
+        "jet fuel tanks": k * inp.tanks * TANK_JET["JP"] * jp / RHO["JP"],
+        "hydraulics": inp.systems * hydraulics(1.16 * area, length, span),
+        "avionics, electrical": inp.systems * (avionics(gross) + electrical(gross, length)),
+        "equipment": inp.systems * equipment(gross - prop),
     }
     return close(parts, inp.margin_booster, inp.dry_stage)
 
@@ -421,10 +456,18 @@ def check_flown():
     line("Saturn V S-II", total(s2), 79714 * LB, "[AP1]")
     xb = jet_stage(542000 * LB, 288400 * LB, 0.0, 6 * 28000 * LBF, 0.0, Zero)
     line("XB-70 (Mach 3 aircraft)", total(xb), 253600 * LB, "[XB]")
+    # 172 000 lb at take-off, 12 219 US gal of fuel, two J58 of 34 000 lbf [SR71]; its own
+    # span2/area of 1.7. The wing loading and the length are those of the relation.
+    sr = jet_stage(172000 * LB, 46255e-3 * RHO["JP"], 0.0, 2 * 34000 * LBF, 0.0, Blackbird)
+    line("SR-71A (Mach 3.3 aircraft)", total(sr), 67500 * LB, "[SR71]")
 
 
 class Zero(Inputs):
     margin_booster = margin_orbiter = 0.0
+
+
+class Blackbird(Zero):
+    aspect = 1.7
 
 
 def check_studies():
