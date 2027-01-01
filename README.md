@@ -42,13 +42,14 @@ We would rather write this here than let you find it out.
 
 ## Ways to leave a runway
 
-Four options are being compared with the same method. None is chosen.
+Every option is compared with the same method. The design is not chosen yet: the second one below leads in the first calculations.
 
 ![Four ways to leave a runway, and the speed each one gives before separation](docs/images/launch-options.svg)
 
 | Option | How it works | Main question |
 |---|---|---|
-| Subsonic carrier aircraft | a large aircraft releases the orbiter at altitude | the orbiter must do almost all the work |
+| Subsonic carrier aircraft | a large aircraft releases the orbiter at altitude | the orbiter must do almost all the work: in our calculations it does not reach orbit with a payload |
+| **Subsonic carrier aircraft plus a small winged rocket stage** | the aircraft releases both at altitude, the stage flies back | releasing 236 t in flight, and a thin mass margin |
 | Turbojet booster | a fast aircraft carries the orbiter to Mach 2 to 3 | engine mass |
 | Turbojet plus ramjet booster | the same, up to Mach 4 to 5.5 | the thrust dip when one engine hands over to the other |
 | Winged rocket stage | rocket thrust from the runway, wings to climb and return | noise and propellant at an airport |
@@ -62,13 +63,22 @@ It has been done in part before:
 | ![Engine inlet model in a wind tunnel](docs/images/combined-cycle-inlet-model.jpg) | ![Firing test of a printed chamber](docs/images/printed-chamber-hot-fire.jpg) |
 | Inlet for a turbojet plus ramjet, in a wind tunnel, 2011. Photo: NASA/GRC/Quentin Schwinn, cropped. | A chamber with a printed copper liner on a firing test, 2018. Photo: NASA/MSFC/David Olive. |
 
+## First answers, all calculated
+
+- **One option fits an airport today:** a large subsonic carrier aircraft that releases a small winged rocket stage with the orbiter on it. For 5 t of satellites to 500 km it weighs 544 t at take-off. An A380 weighs 575 t. The limit is about 5.3 t of payload.
+- **"Any airport" means any airport that takes an A380**, with room around the loaded vehicle.
+- **Reuse is the main lever on cost.** From 50 to 1 000 flights, the cost per flight falls 11 times.
+- **Against the Falcon 9 list price per flight**, the vehicle becomes cheaper after about 70 flights with low cost assumptions, and 280 with middle ones. Per kilogram it needs far more, and a fully reused Starship stays ahead.
+- **Where it can win:** whole flights of 1 to 5 t, to the customer's own orbit and date.
+- **The margin is thin.** Empty masses 10 % higher than planned take the payload from 5.3 t down to 4.0 t. Better structures, a better carrier or a better stage are the most useful help we can get.
+
 ## Where we are
 
 | Step | State |
 |---|---|
 | 1. Gather free documentation | first pass done: 9 summaries, 531 public documents (430 opened, often in part, 101 seen as abstracts) |
-| 2. Fix the requirements and the cost targets | in progress |
-| 3. Compare the architectures by calculation | in progress, checked against vehicles that flew |
+| 2. Fix the requirements and the cost targets | first version: [mission](requirements/mission.md), [economics](docs/economics.md) |
+| 3. Compare the architectures by calculation | first version: [comparison](docs/vehicle/architecture-comparison.md), [programs](calc/README.md), checked against Saturn V and Falcon 9 |
 | 4. Size the first engine | to do |
 | 5. Model the first parts in 3D | to do, the first part follows from step 3 |
 | 6. Whole vehicle, down to wiring and pipes | to do, see the [programme](docs/PROGRAM.md) |
