@@ -78,7 +78,7 @@ It has been done in part before:
 |---|---|
 | 1. Gather free documentation | first pass done: 9 summaries, 531 public documents (430 opened, often in part, 101 seen as abstracts) |
 | 2. Fix the requirements and the cost targets | first version: [mission](requirements/mission.md), [economics](docs/economics.md), [propulsion nacelle](requirements/nacelle.md) |
-| 3. Compare the architectures by calculation | first version: [comparison](docs/vehicle/architecture-comparison.md), [programs](calc/README.md), checked against Saturn V and Falcon 9 |
+| 3. Compare the architectures by calculation | first version: [comparison](docs/vehicle/architecture-comparison.md), [reference concept](docs/vehicle/reference-concept.md), [programs](calc/README.md), checked against Saturn V and Falcon 9 |
 | 4. Size the first engine | to do |
 | 5. Model the first parts in 3D | to do, the first part follows from step 3 |
 | 6. Whole vehicle, down to wiring and pipes | to do, see the [programme](docs/PROGRAM.md) |
@@ -98,6 +98,7 @@ Nothing here has been built or tested. We say measured, calculated or assumed fo
 | Official dimensions: 277 figures from manuals, reports and patents, each with its source | [docs/reuse/official-dimensions.md](docs/reuse/official-dimensions.md) |
 | Airframe and thermal protection | [docs/reuse/airframe-and-thermal.md](docs/reuse/airframe-and-thermal.md) |
 | Fluids, power, avionics, payload | [docs/reuse/onboard-systems.md](docs/reuse/onboard-systems.md) |
+| Reference concept: Mach 4 carrier aircraft, winged rocket stage and orbiter, 5 to 13 t to orbit by calculation | [docs/vehicle/reference-concept.md](docs/vehicle/reference-concept.md) |
 | The range: launch set, orbiters, tug and robot, up to 35 786 km | [docs/vehicle/family.md](docs/vehicle/family.md) |
 | Cleaning and servicing orbits | [docs/vehicle/orbital-services.md](docs/vehicle/orbital-services.md) |
 | Additive manufacturing and open models | [docs/reuse/additive-and-open-models.md](docs/reuse/additive-and-open-models.md) |
