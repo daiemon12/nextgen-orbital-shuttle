@@ -1,31 +1,60 @@
 # NextGen Orbital Shuttle
 
-An uncrewed, reusable space shuttle designed to put satellites into orbit in large numbers, at a high flight rate and a low cost per flight.
+**An open-source, uncrewed and fully reusable shuttle that takes off from an airport runway, puts satellites into orbit in large numbers, and lands on a runway again.**
 
-The project starts with propulsion, because it decides everything else: the shape, the mass, the trajectory and the price of a launch.
+Today a launch needs a launch site, a pad and a slot in its calendar. We want a vehicle that leaves from an airport, comes back to an airport, and flies again within days.
 
-## Starting idea
+## The goal
 
-- An uncrewed spaceplane that takes off and comes back like an aircraft.
-- A combined engine: a turbojet and a ramjet in the same nacelle, with a variable inlet and a variable nozzle.
-- Rocket propulsion for the part of the climb where there is no longer enough air. Where it sits (same vehicle or a second stage) is an open question.
-- Service in orbit: release of satellites in series, then return.
+| | Target to beat | Our aim |
+|---|---|---|
+| Where it flies from | a handful of fixed launch pads | an ordinary airport runway, almost anywhere |
+| Where it lands | a droneship, a pad or the sea | an airport runway |
+| What is reused | Falcon 9 reuses its first stage and throws the second one away | everything, flight after flight |
+| Cost of one more flight | about US$15 million for a Falcon 9, as its maker said in 2020 | lower, with the cost of the vehicle spread over hundreds of flights |
+| Time between two flights | 9 days for the fastest Falcon 9 booster, 54 days for the fastest Space Shuttle orbiter | days for the whole vehicle |
 
-These are hypotheses to test, not decisions. Each one stays open until a calculation, with its sources, settles it.
+The figures to beat, with their sources, are in [docs/reuse/launch-vehicles.md](docs/reuse/launch-vehicles.md). "Lower" becomes a number in `requirements/mission.md` once the cost model is done.
 
-The whole programme (product tree, reuse of existing parts, levels of detail, order of work) is in [docs/PROGRAM.md](docs/PROGRAM.md).
+## Why now
+
+- **Complex parts are cheaper to make.** Cooled chambers, injectors and manifolds that took many welded pieces can be printed in one.
+- **Reuse is no longer a theory.** Boosters fly dozens of times, and uncrewed vehicles already come back from orbit to a runway.
+- **The published knowledge is there.** Decades of public reports give dimensions, tests and failures to start from.
+
+## What is hard, and what we do not know yet
+
+We would rather write this here than let you find it out.
+
+- **The studies we read go against a runway take-off.** They find 1.5 to 2.6 times more empty mass than for a vertical rocket of the same payload, because wings and landing gear must carry all the propellant. See [mission and architecture](docs/propulsion/mission-and-architecture.md).
+- **We keep the runway anyway.** It is what makes the vehicle free of launch sites. Those studies date from 1972 to 2005: we are running the numbers again with today's manufacturing, and with the cost spread over a whole life of flights.
+- **If the calculation says no, we will publish that too,** and look for another way to leave a runway.
+
+## Ways to leave a runway
+
+Four options are being compared with the same method. None is chosen.
+
+| Option | How it works | Main question |
+|---|---|---|
+| Subsonic carrier aircraft | a large aircraft releases the orbiter at altitude | the orbiter must do almost all the work |
+| Turbojet booster | a fast aircraft carries the orbiter to Mach 2 to 3 | engine mass |
+| Turbojet plus ramjet booster | the same, up to Mach 4 to 5.5 | the thrust dip when one engine hands over to the other |
+| Winged rocket stage | rocket thrust from the runway, wings to climb and return | noise and propellant at an airport |
 
 ## Where we are
 
 | Step | State |
 |---|---|
-| 1. Gather free documentation, propulsion first | first pass done: 9 summaries, 531 public documents (430 opened, often in part, 101 seen as abstracts) |
-| 2. Write the propulsion requirements (thrust, speed range, mass, temperatures) | to do |
-| 3. Compare the architectures by calculation | in progress: an independent calculation, checked against vehicles that flew |
+| 1. Gather free documentation | first pass done: 9 summaries, 531 public documents (430 opened, often in part, 101 seen as abstracts) |
+| 2. Fix the requirements and the cost targets | in progress |
+| 3. Compare the architectures by calculation | in progress, checked against vehicles that flew |
 | 4. Size the first engine | to do |
-| 5. Model the first parts in CATIA 3DEXPERIENCE | to do; the first part follows from step 3 |
+| 5. Model the first parts in 3D | to do, the first part follows from step 3 |
+| 6. Whole vehicle, down to wiring and pipes | to do, see the [programme](docs/PROGRAM.md) |
 
-## What the documents say so far
+Nothing here has been built or tested. We say measured, calculated or assumed for every key figure.
+
+## Read the documentation
 
 | Subject | Summary |
 |---|---|
@@ -39,30 +68,22 @@ The whole programme (product tree, reuse of existing parts, levels of detail, or
 | Fluids, power, avionics, payload | [docs/reuse/onboard-systems.md](docs/reuse/onboard-systems.md) |
 | Additive manufacturing and open models | [docs/reuse/additive-and-open-models.md](docs/reuse/additive-and-open-models.md) |
 
-First reading, still to be confirmed by our own calculation: two rocket stages, vertical take-off and a winged orbiter that lands on a runway come out lighter than a runway take-off with turbojets and ramjets.
+Every source is listed in [sources/](sources/), with what it gives and whether we opened it.
 
 ## Videos
 
-The videos of the project are stored on Google Drive and linked here as they are made. Each folder also links the videos about its own subject.
+The videos are stored on Google Drive and linked here as they are made.
 
 | Date | Subject | Folder | Video |
 |---|---|---|---|
 | | no video yet | | |
 
-## Folders
+## Take part
 
-- `docs/propulsion/`: one summary per subject, in our own words, every figure with its source.
-- `docs/reuse/`: what already exists, part by part, with a verdict: use, adapt or create.
-- `sources/`: the catalogue of documents, one table per subject.
-- `requirements/`: what the engine and the vehicle must do.
-- `videos/`: the full list of videos, with their Google Drive links.
+Engineers, students and curious people are welcome. Checking one figure is already a contribution: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Rules
+## Licence
 
-1. Public sources only. Nothing confidential, nothing from an employer.
-2. A figure without a source, or without its conditions (altitude, Mach number, mixture ratio), is not used.
-3. When sources disagree, both values are kept and the gap is explained.
-4. Documents are linked, not copied into this repository.
-5. What is measured, what is calculated and what is assumed are always told apart.
+Open source. Designs, calculations and code are under the [CERN Open Hardware Licence v2, strongly reciprocal](LICENSES/CERN-OHL-S-2.0.txt): anyone may use, build and sell them, and whoever shares or sells an improved version must publish the improvement. Texts and our own images are under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). Details in [LICENSE.md](LICENSE.md).
 
-All rights reserved.
+This project is independent. It is not linked to any of the companies or agencies it mentions.
